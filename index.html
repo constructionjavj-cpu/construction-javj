@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CONSTRUCTION J.A.V.J. - Herramientas digitales de construcción, ingeniería y tecnología.">
 <meta name="theme-color" content="#102b40">
-<meta name="description" content="CONSTRUCTION J.A.V.J. - Herramientas digitales gratuitas para construcción e ingeniería.">
-<title>CONSTRUCTION J.A.V.J. | Ingeniería y Construcción</title>
+<title>CONSTRUCTION J.A.V.J. | Build with Knowledge</title>
 
 <style>
 :root {
@@ -15,9 +15,10 @@
   --cyan:#20c6bd;
   --white:#ffffff;
   --bg:#f3f7fa;
-  --text:#263746;
-  --muted:#718096;
-  --border:#e1e8ee;
+  --text:#243746;
+  --muted:#708291;
+  --border:#e1e9ee;
+  --shadow:0 12px 35px rgba(16,43,64,.09);
 }
 * {box-sizing:border-box;margin:0;padding:0}
 html {scroll-behavior:smooth}
@@ -27,148 +28,273 @@ body {
   color:var(--text);
   line-height:1.6;
 }
+button,input,select {font:inherit}
+a {text-decoration:none;color:inherit}
+.container {width:min(1160px,92%);margin:auto}
+
+/* HEADER */
 header {
   background:var(--navy);
   color:white;
-  padding:18px 6%;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 3px 15px #071b2a33;
+}
+.nav {
+  min-height:76px;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
+  justify-content:space-between;
+  gap:20px;
 }
-.brand {font-size:22px;font-weight:800;letter-spacing:1px}
+.brand {
+  font-weight:800;
+  font-size:20px;
+  letter-spacing:.5px;
+}
 .brand span {color:var(--cyan)}
-nav {display:flex;gap:22px;flex-wrap:wrap}
-nav a {color:white;text-decoration:none;font-size:14px}
-nav a:hover {color:var(--cyan)}
-.hero {
-  background:linear-gradient(120deg,#102b40,#1c526c);
+.nav-links {display:flex;gap:28px;align-items:center}
+.nav-links a {font-size:14px;color:#e4edf2;transition:.2s}
+.nav-links a:hover {color:var(--cyan)}
+.menu-btn {
+  display:none;
+  background:none;
   color:white;
-  padding:85px 7%;
-  text-align:center;
+  border:0;
+  font-size:25px;
+  cursor:pointer;
 }
-.hero .tag {
+
+/* HERO */
+.hero {
+  background:linear-gradient(120deg,#102b40,#183d55 70%,#12636b);
+  color:white;
+  padding:100px 0 95px;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after {
+  content:"";
+  position:absolute;
+  width:420px;height:420px;
+  border:1px solid #ffffff20;
+  border-radius:50%;
+  right:-100px;top:-160px;
+  box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06;
+}
+.hero-content {position:relative;z-index:1;max-width:720px}
+.eyebrow {
   color:var(--cyan);
+  font-size:12px;
   font-weight:bold;
-  letter-spacing:2px;
-  font-size:13px;
+  letter-spacing:3px;
+  margin-bottom:18px;
 }
-.hero h1 {font-size:clamp(32px,5vw,55px);margin:18px 0}
-.hero p {max-width:680px;margin:auto;color:#d9e7ed;font-size:17px}
-.primary-btn {
+.hero h1 {
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.1;
+  margin-bottom:22px;
+}
+.hero h1 span {color:var(--cyan)}
+.hero p {
+  max-width:620px;
+  color:#d4e0e7;
+  font-size:17px;
+  margin-bottom:30px;
+}
+.btn {
   display:inline-block;
-  margin-top:28px;
-  padding:13px 26px;
+  border:0;
+  border-radius:7px;
   background:var(--cyan);
   color:var(--navy);
-  text-decoration:none;
+  padding:13px 22px;
   font-weight:bold;
-  border-radius:7px;
+  cursor:pointer;
+  transition:.2s;
 }
-.container {width:90%;max-width:1150px;margin:auto}
-.section {padding:65px 0}
-.section-title {text-align:center;margin-bottom:35px}
-.section-title h2 {color:var(--navy);font-size:30px}
-.section-title p {color:var(--muted);margin-top:8px}
-.cards {
+.btn:hover {background:#53ded5;transform:translateY(-2px)}
+.btn-outline {
+  background:transparent;
+  color:white;
+  border:1px solid #ffffff70;
+  margin-left:10px;
+}
+.btn-outline:hover {background:#ffffff15;color:white}
+
+/* SECTIONS */
+section {padding:76px 0}
+.section-heading {margin-bottom:35px}
+.section-heading .eyebrow {margin-bottom:8px}
+.section-heading h2 {font-size:32px;color:var(--navy)}
+.section-heading p {color:var(--muted);margin-top:8px;max-width:650px}
+.tools-grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  grid-template-columns:repeat(3,1fr);
   gap:22px;
 }
-.card {
+.tool-card {
   background:white;
+  padding:27px;
   border:1px solid var(--border);
-  padding:25px;
   border-radius:12px;
-  box-shadow:0 5px 20px rgba(16,43,64,.05);
+  box-shadow:var(--shadow);
+  transition:.25s;
 }
-.card .symbol {font-size:35px}
-.card h3 {color:var(--navy);margin:12px 0 8px}
-.card p {color:var(--muted);font-size:14px}
-.card a {
-  display:inline-block;
-  margin-top:18px;
-  color:#078f91;
-  font-weight:bold;
-  text-decoration:none;
+.tool-card:hover {transform:translateY(-5px);border-color:var(--cyan)}
+.tool-icon {
+  width:49px;height:49px;
+  border-radius:10px;
+  display:grid;place-items:center;
+  background:#e4f8f7;
+  color:#087e79;
+  font-size:25px;
+  margin-bottom:18px;
 }
+.tool-card h3 {color:var(--navy);font-size:19px;margin-bottom:9px}
+.tool-card p {color:var(--muted);font-size:14px;margin-bottom:18px}
+.tool-card a {color:#087e79;font-weight:bold;font-size:14px}
+
+/* CALCULATORS */
+.calculator-section {background:#eaf1f5}
 .calculator {
   background:white;
-  padding:30px;
-  border-radius:12px;
   border:1px solid var(--border);
-  max-width:850px;
-  margin:25px auto;
-  box-shadow:0 5px 20px rgba(16,43,64,.05);
+  border-radius:13px;
+  padding:30px;
+  margin-bottom:28px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:100px;
 }
-.calculator h3 {color:var(--navy);margin-bottom:8px}
-.calculator .description {color:var(--muted);font-size:14px;margin-bottom:20px}
+.calc-header {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:24px;
+}
+.calc-header .tool-icon {margin:0;flex-shrink:0}
+.calc-header h3 {color:var(--navy);font-size:22px}
+.calc-header p {color:var(--muted);font-size:13px}
 .form-grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:16px;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
 }
-.field label {display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+.field label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  color:var(--navy);
+  margin-bottom:7px;
+}
 .field input,.field select {
   width:100%;
   padding:12px;
-  border:1px solid #ccd8e0;
-  border-radius:6px;
-  font-size:15px;
-  background:white;
+  border:1px solid #d5e0e6;
+  border-radius:7px;
+  background:#fff;
+  color:var(--text);
+  outline:none;
 }
 .field input:focus,.field select:focus {
-  outline:2px solid var(--cyan);
   border-color:var(--cyan);
+  box-shadow:0 0 0 3px #20c6bd20;
 }
-.calc-btn {
-  background:var(--navy);
-  color:white;
-  border:0;
-  padding:13px 22px;
-  margin-top:22px;
-  border-radius:6px;
-  cursor:pointer;
-  font-weight:bold;
-  font-size:14px;
+.field small {display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.calc-actions {margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+.btn-secondary {
+  background:#edf3f6;color:var(--navy);
 }
-.calc-btn:hover {background:#20536d}
+.btn-secondary:hover {background:#dce8ee}
 .result {
   display:none;
-  background:#e9f8f7;
-  border-left:4px solid var(--cyan);
-  padding:18px;
-  border-radius:6px;
-  margin-top:20px;
-}
-.result strong {color:var(--navy)}
-.result p {margin-top:5px;font-size:14px}
-.notice {
-  margin-top:15px;
-  color:var(--muted);
-  font-size:12px;
-}
-.info {
-  background:#e9f1f5;
-  padding:30px;
-  border-radius:10px;
   margin-top:25px;
+  padding:22px;
+  background:#f5fafb;
+  border:1px solid #dcebea;
+  border-radius:9px;
 }
-.info h3 {color:var(--navy);margin-bottom:8px}
-footer {
+.result.visible {display:block}
+.result h4 {color:var(--navy);margin-bottom:13px}
+.result-main {
   background:var(--navy);
-  color:#d9e7ed;
-  text-align:center;
-  padding:35px 15px;
+  color:white;
+  border-radius:8px;
+  padding:18px;
+  margin-bottom:17px;
+}
+.result-main span {font-size:12px;color:#c7d8e2}
+.result-main strong {display:block;font-size:30px;color:var(--cyan)}
+.result table {width:100%;border-collapse:collapse;font-size:14px}
+.result th,.result td {
+  padding:11px 9px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+}
+.result th {color:var(--navy);background:#eaf2f5}
+.result td:last-child,.result th:last-child {text-align:right}
+.note {
+  margin-top:16px;
+  padding:12px 14px;
+  background:#fff8e8;
+  border-left:4px solid #e5ae42;
+  border-radius:4px;
+  font-size:12px;
+  color:#765c2c;
+}
+.error {color:#b42318;font-size:13px;margin-top:12px}
+.hidden {display:none!important}
+
+/* ABOUT / FOOTER */
+.about-box {
+  background:var(--navy);
+  color:white;
+  padding:35px;
+  border-radius:13px;
+}
+.about-box h2 {font-size:28px;margin-bottom:12px}
+.about-box p {color:#d4e0e7;max-width:800px}
+footer {
+  background:#0b2030;
+  color:#c9d6df;
+  padding:28px 0;
   font-size:13px;
 }
+.footer-content {
+  display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+}
 footer strong {color:var(--cyan)}
+
+@media(max-width:800px) {
+  .tools-grid {grid-template-columns:1fr 1fr}
+  .form-grid {grid-template-columns:1fr 1fr}
+}
 @media(max-width:600px) {
-  header {justify-content:center;text-align:center}
-  nav {justify-content:center;gap:13px}
-  .hero {padding:60px 6%}
-  .calculator {padding:20px}
+  .nav {min-height:67px}
+  .menu-btn {display:block}
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:67px;left:0;right:0;
+    background:var(--navy);
+    padding:20px 5%;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:17px;
+  }
+  .nav-links.open {display:flex}
+  .brand {font-size:16px}
+  .hero {padding:75px 0}
+  .hero p {font-size:15px}
+  .btn-outline {margin:10px 0 0}
+  section {padding:55px 0}
+  .tools-grid,.form-grid {grid-template-columns:1fr}
+  .calculator {padding:19px}
+  .calc-header h3 {font-size:19px}
+  .result {padding:14px;overflow-x:auto}
+  .result table {min-width:300px}
+  .section-heading h2 {font-size:27px}
 }
 </style>
 </head>
@@ -176,285 +302,501 @@ footer strong {color:var(--cyan)}
 <body>
 
 <header>
-  <div class="brand">CONSTRUCTION <span>J.A.V.J.</span></div>
-  <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#herramientas">Herramientas</a>
-    <a href="#nosotros">Nosotros</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+  <div class="container nav">
+    <a class="brand" href="#inicio">CONSTRUCTION <span>J.A.V.J.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#inicio">Inicio</a>
+      <a href="#herramientas">Herramientas</a>
+      <a href="#calculadoras">Calculadoras</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 <section class="hero" id="inicio">
-  <div class="tag">CONSTRUCCIÓN · INGENIERÍA · TECNOLOGÍA</div>
-  <h1>Construye con conocimiento.</h1>
-  <p>
-    Herramientas digitales para estudiantes, maestros de obra,
-    técnicos e ingenieros. Calcula, aprende y desarrolla tus proyectos
-    de construcción con mayor facilidad.
-  </p>
-  <a href="#herramientas" class="primary-btn">Explorar herramientas</a>
-</section>
-
-<section class="section container" id="herramientas">
-  <div class="section-title">
-    <h2>Nuestras herramientas</h2>
-    <p>Soluciones gratuitas para tus proyectos de construcción.</p>
-  </div>
-
-  <div class="cards">
-    <article class="card">
-      <div class="symbol">🏗️</div>
-      <h3>Calculadora de concreto</h3>
-      <p>Calcula el volumen de concreto necesario para diferentes elementos constructivos.</p>
-      <a href="#concreto">Abrir calculadora →</a>
-    </article>
-    <article class="card">
-      <div class="symbol">📐</div>
-      <h3>Áreas y volúmenes</h3>
-      <p>Calcula superficies y volúmenes de figuras geométricas y espacios.</p>
-      <a href="#areas">Abrir calculadora →</a>
-    </article>
-    <article class="card">
-      <div class="symbol">🧱</div>
-      <h3>Ladrillos y bloques</h3>
-      <p>Estima la cantidad de unidades necesarias para construir un muro.</p>
-      <a href="#ladrillos">Abrir calculadora →</a>
-    </article>
+  <div class="container hero-content">
+    <div class="eyebrow">CONSTRUCCIÓN · INGENIERÍA · TECNOLOGÍA</div>
+    <h1>Build with <span>Knowledge.</span></h1>
+    <p>
+      Herramientas digitales para aprender, calcular y desarrollar proyectos
+      de construcción e ingeniería. Conocimiento práctico al alcance de todos.
+    </p>
+    <a href="#calculadoras" class="btn">Explorar herramientas →</a>
+    <a href="#nosotros" class="btn btn-outline">Conocer el proyecto</a>
   </div>
 </section>
 
-<section class="section container" id="concreto">
-  <div class="section-title">
-    <h2>Calculadora de concreto</h2>
-    <p>Obtén el volumen geométrico de concreto de tu elemento.</p>
-  </div>
-  <div class="calculator">
-    <h3>Volumen de concreto</h3>
-    <p class="description">Selecciona el elemento e introduce sus dimensiones en metros.</p>
-    <div class="field">
-      <label for="tipoConcreto">Tipo de elemento</label>
-      <select id="tipoConcreto" onchange="cambiarConcreto()">
-        <option value="prisma">Viga, losa o zapata rectangular</option>
-        <option value="columna">Columna rectangular</option>
-        <option value="cilindro">Columna circular</option>
-      </select>
+<section id="herramientas">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">NUESTRAS SOLUCIONES</div>
+      <h2>Herramientas de construcción</h2>
+      <p>Recursos digitales sencillos y prácticos para estudiantes, maestros de obra, técnicos e ingenieros.</p>
     </div>
-    <div class="form-grid" style="margin-top:16px">
-      <div class="field">
-        <label id="labelA" for="conA">Largo (m)</label>
-        <input type="number" id="conA" min="0" step="any" placeholder="Ej. 5">
-      </div>
-      <div class="field" id="grupoB">
-        <label for="conB">Ancho (m)</label>
-        <input type="number" id="conB" min="0" step="any" placeholder="Ej. 0.30">
-      </div>
-      <div class="field" id="grupoC">
-        <label for="conC">Altura o espesor (m)</label>
-        <input type="number" id="conC" min="0" step="any" placeholder="Ej. 0.20">
-      </div>
-      <div class="field">
-        <label for="conCantidad">Cantidad de elementos</label>
-        <input type="number" id="conCantidad" min="1" step="1" value="1">
-      </div>
+    <div class="tools-grid">
+      <article class="tool-card">
+        <div class="tool-icon">▦</div>
+        <h3>Calculadora de concreto</h3>
+        <p>Estima el volumen geométrico de diferentes elementos constructivos.</p>
+        <a href="#concreto">Abrir calculadora →</a>
+      </article>
+      <article class="tool-card">
+        <div class="tool-icon">◫</div>
+        <h3>Áreas y volúmenes</h3>
+        <p>Calcula superficies y volúmenes de figuras geométricas frecuentes.</p>
+        <a href="#areas">Abrir calculadora →</a>
+      </article>
+      <article class="tool-card">
+        <div class="tool-icon">▤</div>
+        <h3>Ladrillos y bloques</h3>
+        <p>Estima las unidades necesarias para construir un muro.</p>
+        <a href="#ladrillos">Abrir calculadora →</a>
+      </article>
     </div>
-    <button class="calc-btn" onclick="calcularConcreto()">Calcular volumen</button>
-    <div class="result" id="resultadoConcreto" aria-live="polite"></div>
-    <p class="notice">El resultado es un volumen geométrico. No incluye desperdicio, refuerzo ni ajustes de diseño.</p>
   </div>
 </section>
 
-<section class="section container" id="areas">
-  <div class="section-title">
-    <h2>Calculadora de áreas y volúmenes</h2>
-    <p>Resuelve cálculos geométricos básicos.</p>
+<section class="calculator-section" id="calculadoras">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">CENTRO DE CÁLCULO</div>
+    <h2>Calculadoras técnicas</h2>
+    <p>Ingresa las dimensiones de tu proyecto y obtén resultados organizados. Verifica siempre las especificaciones de obra.</p>
   </div>
-  <div class="calculator">
-    <h3>Selecciona una figura</h3>
-    <div class="field">
-      <label for="figura">Figura geométrica</label>
-      <select id="figura" onchange="cambiarFigura()">
-        <option value="rectangulo">Rectángulo (área)</option>
-        <option value="triangulo">Triángulo (área)</option>
-        <option value="circulo">Círculo (área)</option>
-        <option value="caja">Prisma rectangular (volumen)</option>
-        <option value="cilindro">Cilindro (volumen)</option>
-      </select>
-    </div>
-    <div class="form-grid" style="margin-top:16px">
-      <div class="field">
-        <label id="areaLabelA" for="areaA">Largo (m)</label>
-        <input type="number" id="areaA" min="0" step="any" placeholder="Ingresa un valor">
-      </div>
-      <div class="field" id="areaGrupoB">
-        <label id="areaLabelB" for="areaB">Ancho (m)</label>
-        <input type="number" id="areaB" min="0" step="any" placeholder="Ingresa un valor">
-      </div>
-      <div class="field" id="areaGrupoC" style="display:none">
-        <label for="areaC">Altura (m)</label>
-        <input type="number" id="areaC" min="0" step="any" placeholder="Ingresa un valor">
-      </div>
-    </div>
-    <button class="calc-btn" onclick="calcularArea()">Calcular</button>
-    <div class="result" id="resultadoArea" aria-live="polite"></div>
-    <p class="notice">Introduce todas las dimensiones en metros. Los resultados se expresan en m² o m³.</p>
-  </div>
-</section>
 
-<section class="section container" id="ladrillos">
-  <div class="section-title">
-    <h2>Calculadora de ladrillos y bloques</h2>
-    <p>Estima la cantidad de unidades necesarias para un muro.</p>
-  </div>
-  <div class="calculator">
-    <h3>Cantidad de mampuestos</h3>
-    <p class="description">Las dimensiones del ladrillo o bloque se introducen en centímetros.</p>
+  <!-- CONCRETO -->
+  <div class="calculator" id="concreto">
+    <div class="calc-header">
+      <div class="tool-icon">▦</div>
+      <div>
+        <h3>Calculadora de concreto</h3>
+        <p>Estimación de volumen geométrico en metros cúbicos.</p>
+      </div>
+    </div>
+
     <div class="form-grid">
       <div class="field">
-        <label for="muroLargo">Largo del muro (m)</label>
-        <input type="number" id="muroLargo" min="0" step="any" placeholder="Ej. 5">
+        <label for="tipoConcreto">Tipo de elemento</label>
+        <select id="tipoConcreto">
+          <option value="zapata">Zapata rectangular</option>
+          <option value="losa">Losa</option>
+          <option value="viga">Viga</option>
+          <option value="columnaRect">Columna rectangular</option>
+          <option value="columnaCirc">Columna circular</option>
+        </select>
       </div>
       <div class="field">
-        <label for="muroAlto">Alto del muro (m)</label>
-        <input type="number" id="muroAlto" min="0" step="any" placeholder="Ej. 2.5">
+        <label for="cantidadConcreto">Cantidad de elementos</label>
+        <input type="number" id="cantidadConcreto" min="1" step="1" value="1">
       </div>
-      <div class="field">
-        <label for="ladrilloLargo">Largo de la unidad (cm)</label>
-        <input type="number" id="ladrilloLargo" min="0" step="any" placeholder="Ej. 24">
+      <div class="field" id="campoLargo">
+        <label for="largoConcreto">Largo (m)</label>
+        <input type="number" id="largoConcreto" min="0" step="any" placeholder="Ej. 2.00">
       </div>
-      <div class="field">
-        <label for="ladrilloAlto">Alto de la unidad (cm)</label>
-        <input type="number" id="ladrilloAlto" min="0" step="any" placeholder="Ej. 7">
+      <div class="field" id="campoAncho">
+        <label for="anchoConcreto">Ancho (m)</label>
+        <input type="number" id="anchoConcreto" min="0" step="any" placeholder="Ej. 1.50">
       </div>
-      <div class="field">
-        <label for="junta">Espesor de junta (cm)</label>
-        <input type="number" id="junta" min="0" step="any" value="1">
+      <div class="field" id="campoEspesor">
+        <label for="espesorConcreto">Espesor o altura (cm)</label>
+        <input type="number" id="espesorConcreto" min="0" step="any" placeholder="Ej. 20">
+        <small>Se convierte automáticamente a metros.</small>
       </div>
-      <div class="field">
-        <label for="desperdicio">Desperdicio (%)</label>
-        <input type="number" id="desperdicio" min="0" max="100" step="any" value="5">
+      <div class="field hidden" id="campoDiametro">
+        <label for="diametroConcreto">Diámetro (m)</label>
+        <input type="number" id="diametroConcreto" min="0" step="any" placeholder="Ej. 0.30">
       </div>
     </div>
-    <button class="calc-btn" onclick="calcularLadrillos()">Calcular unidades</button>
-    <div class="result" id="resultadoLadrillos" aria-live="polite"></div>
-    <p class="notice">Estimación por área modular. No descuenta puertas ni ventanas; tampoco sustituye un despiece de mampostería.</p>
+    <div class="calc-actions">
+      <button class="btn" onclick="calcularConcreto()">Calcular volumen</button>
+      <button class="btn btn-secondary" onclick="limpiarConcreto()">Limpiar</button>
+    </div>
+    <div class="error" id="errorConcreto"></div>
+    <div class="result" id="resultadoConcreto" aria-live="polite">
+      <h4>Resultado de la estimación</h4>
+      <div class="result-main">
+        <span>Volumen total de concreto</span>
+        <strong id="volumenConcreto">0.000 m³</strong>
+      </div>
+      <table>
+        <tbody>
+          <tr><th>Concepto</th><th>Resultado</th></tr>
+          <tr><td>Tipo de elemento</td><td id="detalleTipo">-</td></tr>
+          <tr><td>Cantidad</td><td id="detalleCantidad">-</td></tr>
+          <tr><td>Volumen por unidad</td><td id="volumenUnidad">-</td></tr>
+          <tr><td>Volumen total</td><td id="volumenTabla">-</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        Este resultado corresponde únicamente al volumen geométrico.
+        No incluye desperdicio, acero de refuerzo ni ajustes de diseño.
+        No representa una dosificación de mezcla ni un diseño estructural.
+      </div>
+    </div>
   </div>
+
+  <!-- AREAS -->
+  <div class="calculator" id="areas">
+    <div class="calc-header">
+      <div class="tool-icon">◫</div>
+      <div>
+        <h3>Calculadora de áreas y volúmenes</h3>
+        <p>Operaciones geométricas básicas para construcción.</p>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="figura">Figura geométrica</label>
+        <select id="figura">
+          <option value="rectangulo">Área de rectángulo</option>
+          <option value="triangulo">Área de triángulo</option>
+          <option value="circulo">Área de círculo</option>
+          <option value="prisma">Volumen de prisma rectangular</option>
+          <option value="cilindro">Volumen de cilindro</option>
+        </select>
+      </div>
+      <div class="field" id="campoA">
+        <label for="medidaA" id="labelA">Largo (m)</label>
+        <input type="number" id="medidaA" min="0" step="any" placeholder="Ej. 5">
+      </div>
+      <div class="field" id="campoB">
+        <label for="medidaB" id="labelB">Ancho (m)</label>
+        <input type="number" id="medidaB" min="0" step="any" placeholder="Ej. 3">
+      </div>
+      <div class="field hidden" id="campoC">
+        <label for="medidaC" id="labelC">Altura (m)</label>
+        <input type="number" id="medidaC" min="0" step="any" placeholder="Ej. 2">
+      </div>
+    </div>
+    <div class="calc-actions">
+      <button class="btn" onclick="calcularArea()">Calcular</button>
+      <button class="btn btn-secondary" onclick="limpiarArea()">Limpiar</button>
+    </div>
+    <div class="error" id="errorArea"></div>
+    <div class="result" id="resultadoArea" aria-live="polite">
+      <h4>Resultado del cálculo</h4>
+      <div class="result-main">
+        <span id="tituloResultadoArea">Resultado</span>
+        <strong id="valorArea">0</strong>
+      </div>
+      <table>
+        <tbody>
+          <tr><th>Concepto</th><th>Resultado</th></tr>
+          <tr><td>Figura</td><td id="detalleFigura">-</td></tr>
+          <tr><td>Operación</td><td id="operacionArea">-</td></tr>
+          <tr><td>Resultado</td><td id="resultadoTablaArea">-</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LADRILLOS -->
+  <div class="calculator" id="ladrillos">
+    <div class="calc-header">
+      <div class="tool-icon">▤</div>
+      <div>
+        <h3>Calculadora de ladrillos y bloques</h3>
+        <p>Estimación de unidades para un muro rectangular.</p>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="largoMuro">Largo del muro (m)</label>
+        <input type="number" id="largoMuro" min="0" step="any" placeholder="Ej. 5">
+      </div>
+      <div class="field">
+        <label for="altoMuro">Alto del muro (m)</label>
+        <input type="number" id="altoMuro" min="0" step="any" placeholder="Ej. 2.5">
+      </div>
+      <div class="field">
+        <label for="largoUnidad">Largo de ladrillo/bloque (cm)</label>
+        <input type="number" id="largoUnidad" min="0" step="any" value="40">
+      </div>
+      <div class="field">
+        <label for="altoUnidad">Alto de ladrillo/bloque (cm)</label>
+        <input type="number" id="altoUnidad" min="0" step="any" value="20">
+      </div>
+      <div class="field">
+        <label for="junta">Junta de mortero (cm)</label>
+        <input type="number" id="junta" min="0" step="any" value="1">
+        <small>Valor provisional; ajustar según especificación.</small>
+      </div>
+      <div class="field">
+        <label for="desperdicio">Desperdicio estimado (%)</label>
+        <input type="number" id="desperdicio" min="0" max="100" step="any" value="5">
+        <small>Valor editable para la estimación.</small>
+      </div>
+    </div>
+    <div class="calc-actions">
+      <button class="btn" onclick="calcularLadrillos()">Calcular unidades</button>
+      <button class="btn btn-secondary" onclick="limpiarLadrillos()">Limpiar</button>
+    </div>
+    <div class="error" id="errorLadrillos"></div>
+    <div class="result" id="resultadoLadrillos" aria-live="polite">
+      <h4>Resultado de la estimación</h4>
+      <div class="result-main">
+        <span>Unidades aproximadas necesarias</span>
+        <strong id="totalLadrillos">0 unidades</strong>
+      </div>
+      <table>
+        <tbody>
+          <tr><th>Concepto</th><th>Resultado</th></tr>
+          <tr><td>Área del muro</td><td id="areaMuro">-</td></tr>
+          <tr><td>Área modular por unidad</td><td id="areaUnidad">-</td></tr>
+          <tr><td>Unidades sin desperdicio</td><td id="unidadesBase">-</td></tr>
+          <tr><td>Desperdicio agregado</td><td id="unidadesDesperdicio">-</td></tr>
+          <tr><td>Total redondeado</td><td id="unidadesTotalTabla">-</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        La estimación no descuenta puertas, ventanas ni otros vanos.
+        El resultado depende de las dimensiones reales de las unidades y de las juntas.
+      </div>
+    </div>
+  </div>
+</div>
 </section>
 
-<section class="section container" id="nosotros">
-  <div class="info">
-    <h3>Sobre CONSTRUCTION J.A.V.J.</h3>
-    <p>
-      Somos un proyecto digital enfocado en acercar herramientas de
-      construcción e ingeniería a estudiantes, técnicos y profesionales.
-      Nuestra visión es desarrollar una plataforma útil, accesible y
-      preparada para crecer en Colombia y otros países.
-    </p>
+<section id="nosotros">
+  <div class="container">
+    <div class="about-box">
+      <div class="eyebrow">CONOCE NUESTRO PROYECTO</div>
+      <h2>CONSTRUCTION J.A.V.J.</h2>
+      <p>
+        Somos una plataforma digital orientada a la construcción, la ingeniería
+        y la tecnología. Nuestro propósito es acercar herramientas y conocimientos
+        prácticos a estudiantes, maestros de obra, técnicos, ingenieros y a todas
+        las personas interesadas en construir con conocimiento.
+        Desarrollamos recursos accesibles, inicialmente enfocados en Colombia,
+        con visión de crecimiento hacia otros lugares.
+      </p>
+    </div>
   </div>
 </section>
 </main>
 
-<footer id="contacto">
-  <p><strong>CONSTRUCTION J.A.V.J.</strong></p>
-  <p>Build with Knowledge.</p>
-  <p>Herramientas digitales para construcción e ingeniería.</p>
-  <p style="margin-top:12px">© <span id="year"></span> CONSTRUCTION J.A.V.J. Todos los derechos reservados.</p>
+<footer>
+  <div class="container footer-content">
+    <div><strong>CONSTRUCTION J.A.V.J.</strong> · Build with Knowledge.</div>
+    <div>© <span id="year"></span> · Todos los derechos reservados.</div>
+  </div>
 </footer>
 
 <script>
 const $ = id => document.getElementById(id);
-const number = id => Number($(id).value);
-const valid = (...values) => values.every(v => Number.isFinite(v) && v > 0);
-const fmt = n => n.toLocaleString('es-CO',{maximumFractionDigits:3});
+const numero = id => Number($(id).value);
 
-function show(id,html) {
-  $(id).innerHTML=html;
-  $(id).style.display='block';
+function mostrarError(id, mensaje) {
+  $(id).textContent = mensaje;
+}
+function ocultarResultado(id) {
+  $(id).classList.remove("visible");
+}
+function mostrarResultado(id) {
+  $(id).classList.add("visible");
 }
 
-function cambiarConcreto() {
-  const tipo=$('tipoConcreto').value;
-  $('grupoB').style.display=tipo==='cilindro'?'none':'block';
-  $('labelA').textContent=tipo==='cilindro'?'Diámetro (m)':'Largo (m)';
-  $('conA').placeholder=tipo==='cilindro'?'Ej. 0.30':'Ej. 5';
+// MENÚ MÓVIL
+$("menuBtn").addEventListener("click", () => {
+  $("navLinks").classList.toggle("open");
+});
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => $("navLinks").classList.remove("open"));
+});
+$("year").textContent = new Date().getFullYear();
+
+// CALCULADORA DE CONCRETO
+function actualizarTipoConcreto() {
+  const tipo = $("tipoConcreto").value;
+  const circular = tipo === "columnaCirc";
+  $("campoLargo").classList.toggle("hidden", circular);
+  $("campoAncho").classList.toggle("hidden", circular);
+  $("campoDiametro").classList.toggle("hidden", !circular);
+  $("campoEspesor").querySelector("label").textContent =
+    tipo === "columnaRect" || circular ? "Altura (cm)" : "Espesor o altura (cm)";
 }
+$("tipoConcreto").addEventListener("change", actualizarTipoConcreto);
+actualizarTipoConcreto();
 
 function calcularConcreto() {
-  const tipo=$('tipoConcreto').value;
-  const a=number('conA'), b=number('conB'), c=number('conC');
-  const cantidad=number('conCantidad');
-  if(!valid(a,c,cantidad) || !Number.isInteger(cantidad) ||
-     (tipo!=='cilindro' && !valid(b))) {
-    return show('resultadoConcreto','<strong>Revisa los datos.</strong><p>Introduce dimensiones y cantidad mayores que cero. La cantidad debe ser un número entero.</p>');
+  mostrarError("errorConcreto", "");
+  ocultarResultado("resultadoConcreto");
+
+  const tipo = $("tipoConcreto").value;
+  const cantidad = numero("cantidadConcreto");
+  const altura = numero("espesorConcreto") / 100;
+  let volumenUnidad = 0;
+
+  if (!Number.isInteger(cantidad) || cantidad <= 0 || !Number.isFinite(cantidad)) {
+    return mostrarError("errorConcreto", "Ingresa una cantidad entera mayor que cero.");
   }
-  let v;
-  let formula;
-  if(tipo==='cilindro') {
-    v=Math.PI*Math.pow(a/2,2)*c;
-    formula='π × radio² × altura';
+  if (!Number.isFinite(altura) || altura <= 0) {
+    return mostrarError("errorConcreto", "Ingresa un espesor o altura válido en centímetros.");
+  }
+
+  if (tipo === "columnaCirc") {
+    const d = numero("diametroConcreto");
+    if (!Number.isFinite(d) || d <= 0) {
+      return mostrarError("errorConcreto", "Ingresa un diámetro válido en metros.");
+    }
+    volumenUnidad = Math.PI * Math.pow(d / 2, 2) * altura;
   } else {
-    v=a*b*c;
-    formula='largo × ancho × altura';
+    const largo = numero("largoConcreto");
+    const ancho = numero("anchoConcreto");
+    if (!Number.isFinite(largo) || largo <= 0 || !Number.isFinite(ancho) || ancho <= 0) {
+      return mostrarError("errorConcreto", "Ingresa largo y ancho válidos en metros.");
+    }
+    volumenUnidad = largo * ancho * altura;
   }
-  const total=v*cantidad;
-  show('resultadoConcreto',`<strong>Resultado: ${fmt(total)} m³</strong><p>Volumen por elemento: ${fmt(v)} m³</p><p>Cantidad: ${cantidad}</p><p>Fórmula: ${formula}</p>`);
+
+  const total = volumenUnidad * cantidad;
+  const nombres = {
+    zapata:"Zapata rectangular",losa:"Losa",viga:"Viga",
+    columnaRect:"Columna rectangular",columnaCirc:"Columna circular"
+  };
+  const nombre = tipo === "losa" ? "Losa" : nombres[tipo];
+
+  $("volumenConcreto").textContent = total.toFixed(3) + " m³";
+  $("detalleTipo").textContent = nombre;
+  $("detalleCantidad").textContent = cantidad;
+  $("volumenUnidad").textContent = volumenUnidad.toFixed(3) + " m³";
+  $("volumenTabla").textContent = total.toFixed(3) + " m³";
+  mostrarResultado("resultadoConcreto");
+}
+function limpiarConcreto() {
+  ["cantidadConcreto","largoConcreto","anchoConcreto","espesorConcreto","diametroConcreto"].forEach(id => $(id).value = "");
+  $("cantidadConcreto").value = 1;
+  mostrarError("errorConcreto","");
+  ocultarResultado("resultadoConcreto");
 }
 
-function cambiarFigura() {
-  const tipo=$('figura').value;
-  const volumen=['caja','cilindro'].includes(tipo);
-  $('areaGrupoB').style.display=tipo==='circulo'?'none':'block';
-  $('areaGrupoC').style.display=tipo==='caja'||tipo==='cilindro'?'block':'none';
-  $('areaLabelA').textContent=tipo==='circulo'||tipo==='cilindro'?'Radio (m)':'Base o largo (m)';
-  $('areaLabelB').textContent=tipo==='triangulo'?'Altura (m)':'Ancho (m)';
-  $('areaLabelB').parentElement.style.display=tipo==='circulo'||tipo==='cilindro'?'none':'block';
-  $('areaGrupoC').querySelector('label').textContent='Altura (m)';
+// CALCULADORA DE ÁREAS Y VOLÚMENES
+function actualizarFigura() {
+  const tipo = $("figura").value;
+  const esCirculo = tipo === "circulo" || tipo === "cilindro";
+  const esTriangulo = tipo === "triangulo";
+  const esPrisma = tipo === "prisma";
+  const esCilindro = tipo === "cilindro";
+
+  $("campoB").classList.toggle("hidden", esCirculo || esCilindro);
+  $("campoC").classList.toggle("hidden", !esPrisma && !esCilindro);
+  $("labelA").textContent = esCirculo || esCilindro ? "Radio (m)" : "Largo o base (m)";
+  $("labelB").textContent = esTriangulo ? "Altura (m)" : "Ancho (m)";
+  $("labelA").textContent = esCilindro ? "Radio (m)" : $("labelA").textContent;
+  $("labelB").textContent = esCilindro ? "No aplica" : $("labelB").textContent;
+  $("labelC").textContent = "Altura (m)";
 }
+$("figura").addEventListener("change", () => {
+  actualizarFigura();
+  ocultarResultado("resultadoArea");
+  mostrarError("errorArea","");
+});
+actualizarFigura();
 
 function calcularArea() {
-  const tipo=$('figura').value;
-  const a=number('areaA'),b=number('areaB'),c=number('areaC');
-  let resultado,formula,unidad;
-  if(tipo==='circulo') {
-    if(!valid(a)) return show('resultadoArea','<strong>Introduce un radio mayor que cero.</strong>');
-    resultado=Math.PI*a*a; formula='π × radio²'; unidad='m²';
-  } else if(tipo==='rectangulo'||tipo==='triangulo') {
-    if(!valid(a,b)) return show('resultadoArea','<strong>Introduce dimensiones mayores que cero.</strong>');
-    resultado=tipo==='rectangulo'?a*b:(a*b)/2;
-    formula=tipo==='rectangulo'?'base × ancho':'(base × altura) / 2';
-    unidad='m²';
-  } else if(tipo==='caja') {
-    if(!valid(a,b,c)) return show('resultadoArea','<strong>Introduce las tres dimensiones.</strong>');
-    resultado=a*b*c; formula='largo × ancho × altura'; unidad='m³';
+  mostrarError("errorArea","");
+  ocultarResultado("resultadoArea");
+
+  const tipo = $("figura").value;
+  const a = numero("medidaA");
+  const b = numero("medidaB");
+  const c = numero("medidaC");
+  let resultado, unidad, operacion;
+
+  if (!Number.isFinite(a) || a <= 0) {
+    return mostrarError("errorArea","Ingresa una primera medida válida.");
+  }
+
+  if (tipo === "circulo") {
+    resultado = Math.PI * a * a;
+    unidad = "m²";
+    operacion = "π × radio²";
+  } else if (tipo === "cilindro") {
+    if (!Number.isFinite(c) || c <= 0) return mostrarError("errorArea","Ingresa una altura válida.");
+    resultado = Math.PI * a * a * c;
+    unidad = "m³";
+    operacion = "π × radio² × altura";
   } else {
-    if(!valid(a,c)) return show('resultadoArea','<strong>Introduce un radio y una altura mayores que cero.</strong>');
-    resultado=Math.PI*a*a*c; formula='π × radio² × altura'; unidad='m³';
+    if (!Number.isFinite(b) || b <= 0) return mostrarError("errorArea","Ingresa una segunda medida válida.");
+    if (tipo === "triangulo") {
+      resultado = a * b / 2;
+      unidad = "m²";
+      operacion = "(base × altura) ÷ 2";
+    } else if (tipo === "prisma") {
+      if (!Number.isFinite(c) || c <= 0) return mostrarError("errorArea","Ingresa una altura válida.");
+      resultado = a * b * c;
+      unidad = "m³";
+      operacion = "largo × ancho × altura";
+    } else {
+      resultado = a * b;
+      unidad = "m²";
+      operacion = "largo × ancho";
+    }
   }
-  show('resultadoArea',`<strong>Resultado: ${fmt(resultado)} ${unidad}</strong><p>Fórmula: ${formula}</p>`);
+
+  const nombres = {
+    rectangulo:"Área de rectángulo",
+    triangulo:"Área de triángulo",
+    circulo:"Área de círculo",
+    prisma:"Volumen de prisma rectangular",
+    cilindro:"Volumen de cilindro"
+  };
+  $("tituloResultadoArea").textContent = "Resultado";
+  $("valorArea").textContent = resultado.toFixed(3) + " " + unidad;
+  $("detalleFigura").textContent = nombres[tipo];
+  $("operacionArea").textContent = operacion;
+  $("resultadoTablaArea").textContent = resultado.toFixed(3) + " " + unidad;
+  mostrarResultado("resultadoArea");
+}
+function limpiarArea() {
+  ["medidaA","medidaB","medidaC"].forEach(id => $(id).value = "");
+  mostrarError("errorArea","");
+  ocultarResultado("resultadoArea");
 }
 
+// CALCULADORA DE LADRILLOS Y BLOQUES
 function calcularLadrillos() {
-  const largo=number('muroLargo'),alto=number('muroAlto');
-  const ll=number('ladrilloLargo'),la=number('ladrilloAlto');
-  const junta=number('junta'),desp=number('desperdicio');
-  if(!valid(largo,alto,ll,la) || !Number.isFinite(junta) ||
-     junta<0 || !Number.isFinite(desp) || desp<0 || desp>100) {
-    return show('resultadoLadrillos','<strong>Revisa los datos.</strong><p>Las dimensiones deben ser mayores que cero; la junta y el desperdicio no pueden ser negativos. El desperdicio máximo es 100%.</p>');
+  mostrarError("errorLadrillos","");
+  ocultarResultado("resultadoLadrillos");
+
+  const largo = numero("largoMuro");
+  const alto = numero("altoMuro");
+  const largoU = numero("largoUnidad") / 100;
+  const altoU = numero("altoUnidad") / 100;
+  const junta = numero("junta") / 100;
+  const desperdicio = numero("desperdicio");
+
+  if (![largo,alto,largoU,altoU,junta,desperdicio].every(Number.isFinite) ||
+      largo <= 0 || alto <= 0 || largoU <= 0 || altoU <= 0 ||
+      junta < 0 || desperdicio < 0 || desperdicio > 100) {
+    return mostrarError("errorLadrillos","Revisa las dimensiones, juntas y porcentaje de desperdicio.");
   }
-  const area=largo*alto;
-  const moduloL=(ll+junta)/100;
-  const moduloA=(la+junta)/100;
-  const porM2=1/(moduloL*moduloA);
-  const base=area*porM2;
-  const total=Math.ceil(base*(1+desp/100));
-  show('resultadoLadrillos',`<strong>Resultado: ${total.toLocaleString('es-CO')} unidades</strong><p>Área del muro: ${fmt(area)} m²</p><p>Consumo teórico: ${fmt(porM2)} unidades/m²</p><p>Cantidad sin desperdicio: ${Math.ceil(base).toLocaleString('es-CO')}</p><p>Desperdicio aplicado: ${desp}%</p><p>Dimensión modular: ${fmt(moduloL*100)} × ${fmt(moduloA*100)} cm</p>`);
+
+  const areaMuro = largo * alto;
+  const areaModular = (largoU + junta) * (altoU + junta);
+  const base = areaMuro / areaModular;
+  const extra = base * desperdicio / 100;
+  const total = Math.ceil(base + extra);
+
+  $("totalLadrillos").textContent = total.toLocaleString("es-CO") + " unidades";
+  $("areaMuro").textContent = areaMuro.toFixed(3) + " m²";
+  $("areaUnidad").textContent = areaModular.toFixed(4) + " m²";
+  $("unidadesBase").textContent = Math.ceil(base).toLocaleString("es-CO") + " unidades";
+  $("unidadesDesperdicio").textContent = extra.toFixed(2) + " unidades";
+  $("unidadesTotalTabla").textContent = total.toLocaleString("es-CO") + " unidades";
+  mostrarResultado("resultadoLadrillos");
 }
-
-$('year').textContent=new Date().getFullYear();
-cambiarConcreto();
-cambiarFigura();
+function limpiarLadrillos() {
+  ["largoMuro","altoMuro"].forEach(id => $(id).value = "");
+  $("largoUnidad").value = 40;
+  $("altoUnidad").value = 20;
+  $("junta").value = 1;
+  $("desperdicio").value = 5;
+  mostrarError("errorLadrillos","");
+  ocultarResultado("resultadoLadrillos");
+}
 </script>
-
 </body>
 </html>
