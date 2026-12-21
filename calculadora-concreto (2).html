@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de concreto y muros: zapatas, columnas, vigas, placas, bloque y ladrillo | CONSTRUCTION J.A.V.J.</title>
+<meta name="description" content="Calcula el volumen de concreto, la formaleta y los sacos de cemento de zapatas, cimientos, columnas, vigas, placas y muros. Resultados claros y avisos si las medidas no son congruentes.">
+<meta name="theme-color" content="#102b40">
+<style>
+:root{--navy:#102b40;--navy2:#183d55;--cyan:#20c6bd;--bg:#f3f7fa;--text:#243746;--muted:#5d6f7d;--border:#dbe5eb;--teal:#087e79}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{width:min(1000px,92%);margin:auto}
+header{background:var(--navy);color:#fff}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800}.brand span{color:var(--cyan)}
+header a{color:#e4edf2;text-decoration:none;font-size:14px}
+header a:hover{color:var(--cyan)}
+.intro{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:44px 0}
+.intro h1{font-size:clamp(26px,4.5vw,38px);line-height:1.2;margin-bottom:10px}
+.intro p{max-width:640px;color:#d4e0e7}
+main{padding:34px 0 50px}
+h2{color:var(--navy);font-size:20px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:22px;margin-bottom:22px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.type{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer;color:var(--navy);font:inherit}
+.type:hover{border-color:var(--cyan)}
+.type[aria-pressed=true]{border-color:var(--teal);background:#e9f8f7}
+.type svg{width:46px;height:46px;flex-shrink:0;fill:#cfeeed;stroke:var(--teal);stroke-width:2;stroke-linejoin:round}
+.type b{display:block;font-size:14px}.type small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+label{display:block;font-weight:bold;font-size:14px;color:var(--navy);margin-bottom:4px}
+.unit{font-weight:normal;color:var(--teal)}
+input,select{width:100%;padding:11px;border:1px solid #c9d6de;border-radius:6px;font:inherit;color:var(--text);background:#fff}
+input:focus,select:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px #20c6bd30}
+.modo,.pz{text-align:left;background:#fff;border:2px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer;color:var(--navy);font:inherit}
+.modo:hover,.pz:hover{border-color:var(--cyan)}.modo[aria-pressed=true],.pz[aria-pressed=true]{border-color:var(--teal);background:#e9f8f7}
+.modo b,.pz b{display:block;font-size:14px}.modo small,.pz small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.chk{display:flex;gap:8px;align-items:center;font-weight:bold;color:var(--navy);margin-top:10px}.chk input{width:auto}
+h3{color:var(--navy);font-size:16px;margin:18px 0 10px}
+.guia{background:#e9f8f7;border-left:4px solid var(--teal);padding:9px 12px;border-radius:4px;font-size:14px;margin-bottom:14px;color:#0b4f4b}
+.dib{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#f6fafb;border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:16px}
+.dib svg{width:260px;max-width:100%;height:auto}
+.dibsvg path,.dibsvg ellipse,.dibsvg rect{fill:#cfeeed;stroke:#087e79;stroke-width:2;stroke-linejoin:round}
+.dibsvg .bl{fill:#fff}
+.dibsvg text{font:bold 15px Arial;fill:#102b40}
+.dib p{flex:1;min-width:180px;font-size:13px;color:var(--muted)}
+.tag{display:inline-block;background:var(--teal);color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font-size:12px;margin-right:6px}
+.help{font-size:12px;color:var(--muted);margin-top:4px}
+.btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button.go,button.clr{border:0;border-radius:6px;padding:12px 22px;font:inherit;font-weight:bold;cursor:pointer}
+.go{background:var(--cyan);color:var(--navy)}.go:hover{background:#53ded5}
+.clr{background:#e6eef2;color:var(--navy)}
+.msg{margin-top:14px;padding:11px 14px;border-radius:6px;font-size:14px}
+.err{background:#fdecea;color:#8c1d14;border-left:4px solid #c9362b}
+.warn{background:#fff6dd;color:#6b5217;border-left:4px solid #e5ae42;margin-top:8px}
+.res{display:none;margin-top:20px}.res.on{display:block}
+.big{background:var(--navy);color:#fff;border-radius:8px;padding:16px 18px;margin-bottom:14px}
+.big span{font-size:13px;color:#c7d8e2}.big strong{display:block;font-size:30px;color:var(--cyan)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:#eaf2f5;color:var(--navy)}td:last-child,th:last-child{text-align:right}
+.pend{color:#8a6410;font-style:italic}
+.note{margin-top:14px;font-size:12px;color:#6b5217;background:#fff8e8;border-left:4px solid #e5ae42;padding:10px 12px;border-radius:4px}
+details{margin-top:12px;font-size:14px}summary{cursor:pointer;color:var(--teal);font-weight:bold}
+footer{background:#0b2030;color:#c9d6df;padding:22px 0;font-size:13px}
+@media(max-width:760px){.types{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+@media(max-width:480px){.types{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">CONSTRUCTION <span>J.A.V.J.</span></div><a href="index.html">← Volver al inicio</a></div></header>
+<section class="intro"><div class="wrap">
+<h1>Calculadora de concreto y muros</h1>
+<p>Elige si vas a fundir un elemento de concreto o a levantar un muro de bloque o ladrillo, escribe las medidas y obtén los materiales que necesitas. Cada casilla te explica qué medida pide.</p>
+</div></section>
+<main><div class="wrap">
+<div class="card"><h2>¿Qué quieres calcular?</h2><div class="types" style="grid-template-columns:repeat(2,1fr)" id="modos">
+<button class="modo" data-m="c" aria-pressed="true"><b>Elementos de concreto</b><small>Zapatas, columnas, vigas, placas, escaleras y muros de concreto</small></button>
+<button class="modo" data-m="m" aria-pressed="false"><b>Muros de bloque y ladrillo</b><small>Piezas, mortero de pega y pañete</small></button></div></div>
+<div id="modoConcreto">
+
+<div class="card">
+<h2>1. ¿Qué elemento vas a fundir?</h2>
+<p class="sub">Toca la tarjeta del elemento.</p>
+<div class="types" id="types"></div>
+</div>
+
+<div class="card">
+<h2 id="tit">2. Medidas</h2>
+<p class="sub" id="desc"></p>
+<div class="dib" id="dib"></div>
+<p class="guia">Escribe las medidas que aparecen en tu plano o las que te indicó el maestro de obra.</p>
+<div class="grid" id="campos"></div>
+<div class="grid" style="margin-top:16px">
+<div><label for="cant">Cantidad de elementos iguales <span class="unit">(unidades)</span></label><input id="cant" type="number" min="1" step="1" value="1"><div class="help">Si fundes 4 columnas iguales, escribe 4.</div></div>
+<div><label for="mpa">Resistencia de referencia del concreto <span class="unit">(MPa)</span></label>
+<select id="mpa"><option value="21">21 MPa (referencia habitual)</option><option value="28">28 MPa (mayor resistencia)</option></select>
+<div class="help">La resistencia final la define el diseño estructural del proyecto.</div></div>
+<div><label for="cem">Tipo de cemento</label>
+<select id="cem"><option value="argos">Argos, uso general (tipo 1)</option><option value="holcim">Holcim, Fuerte ECOPlanet (tipo 1)</option><option value="cemex">Cemex, uso general (tipo 1)</option><option value="alion">Alión, uso general (tipo 1)</option><option value="topex">Topex, uso general (tipo 1)</option><option value="art">Otra marca, alta resistencia temprana (tipo 3)</option><option value="ms">Otra marca, tipo 2</option></select>
+<div class="help">Elige la marca que vas a comprar. El saco es de 50 kg.</div></div>
+<div><label for="desp">Desperdicio estimado <span class="unit">(%)</span></label><input id="desp" type="number" min="0" max="30" step="any" value="5"><div class="help">Concreto extra por derrames y pérdidas. Puedes cambiarlo.</div></div>
+</div>
+<details id="bloqueAcero" style="margin-top:16px"><summary>Agregar acero de refuerzo (con los datos de tu plano)</summary><div class="grid" id="cacero" style="margin-top:12px"></div></details>
+<div class="btns"><button class="go" id="calc">Calcular</button><button class="clr" id="limpiar">Limpiar</button></div>
+<div id="avisos" aria-live="polite"></div>
+
+<div class="res" id="res" aria-live="polite">
+<h2 style="margin-top:6px">3. Resultado</h2>
+<div class="big"><span>Concreto a pedir (con desperdicio)</span><strong id="vtot">-</strong></div>
+<table><tbody id="tabla"></tbody></table>
+<details><summary>¿Cómo se calculó?</summary><p id="formula" style="margin-top:8px"></p></details>
+
+</div>
+</div>
+</div>
+<div id="modoMuros" style="display:none">
+<div class="card"><h2>1. ¿Con qué vas a levantar el muro?</h2><p class="sub">Toca una opción: se llenan las medidas habituales de la pieza y puedes cambiarlas.</p><div class="types" id="m_types"></div></div>
+<div class="card"><h2>2. Medidas</h2>
+<p class="guia">Escribe las medidas que aparecen en tu plano o las que te indicó el maestro de obra.</p>
+<p class="sub" id="m_resumen"></p><div id="m_pieza"><div class="dib" id="m_dib"></div>
+<h3>La pieza (bloque o ladrillo)</h3>
+<div class="grid">
+<div><label for="m_A"><span class="tag">A</span>Largo de la pieza <span class="unit">(cm)</span></label><input id="m_A" type="number" min="0" step="any" inputmode="decimal"><div class="help">La medida más larga.</div></div>
+<div><label for="m_B"><span class="tag">B</span>Ancho de la pieza <span class="unit">(cm)</span></label><input id="m_B" type="number" min="0" step="any" inputmode="decimal"><div class="help">El grosor del muro. En bloque de concreto es común 10, 12 o 15 cm.</div></div>
+<div><label for="m_C"><span class="tag">C</span>Alto de la pieza <span class="unit">(cm)</span></label><input id="m_C" type="number" min="0" step="any" inputmode="decimal"><div class="help">La altura de una pieza ya puesta en el muro.</div></div></div>
+</div><h3>El muro</h3>
+<div class="grid">
+<div><label for="m_D"><span class="tag">D</span>Longitud del muro <span class="unit">(m)</span></label><input id="m_D" type="number" min="0" step="any" inputmode="decimal" placeholder="Ej. 5"><div class="help">Largo total del muro, en metros.</div></div>
+<div><label for="m_E"><span class="tag">E</span>Altura del muro <span class="unit">(m)</span></label><input id="m_E" type="number" min="0" step="any" inputmode="decimal" placeholder="Ej. 2.5"><div class="help">De la base a la parte superior, en metros.</div></div></div>
+<details style="margin-top:16px"><summary>Ajustes opcionales (ya vienen con valores habituales)</summary><div class="grid" style="margin-top:12px">
+<div><label for="m_J">Junta de mortero <span class="unit">(cm)</span></label><input id="m_J" type="number" min="0" step="any" value="1"><div class="help">Capa de mortero entre piezas. Se admite de 0,7 a 1,3 cm (10 mm ± 3 mm).</div></div>
+<div><label for="m_H">Desperdicio estimado <span class="unit">(%)</span></label><input id="m_H" type="number" min="0" max="30" step="any" value="5"><div class="help">Piezas rotas y mortero perdido.</div></div>
+<div><label for="m_V">Puertas y ventanas <span class="unit">(m², opcional)</span></label><input id="m_V" type="number" min="0" step="any" inputmode="decimal"><div class="help">Suma del área de los vanos; se descuenta del muro.</div></div>
+<div><label for="m_pp">Mortero de pega (cemento : arena)</label><select id="m_pp"><option>1:3</option><option selected>1:4</option><option>1:5</option></select><div class="help">1:4 es 1 parte de cemento por 4 de arena.</div></div></div>
+<label class="chk"><input type="checkbox" id="m_pa"> Incluir pañete</label>
+<div class="grid" id="m_panete" style="margin-top:12px;display:none">
+<div><label for="m_pc">Caras a pañetar</label><select id="m_pc"><option value="1">1 cara</option><option value="2" selected>2 caras</option></select></div>
+<div><label for="m_pe">Espesor del pañete <span class="unit">(cm)</span></label><input id="m_pe" type="number" min="0" step="any" value="2"></div>
+<div><label for="m_pq">Proporción (cemento : arena)</label><select id="m_pq"><option>1:3</option><option selected>1:4</option><option>1:5</option></select></div></div></details>
+<div class="btns"><button class="go" id="m_calc">Calcular</button><button class="clr" id="m_limpiar">Limpiar</button></div>
+<div id="m_avisos" aria-live="polite"></div>
+<div class="res" id="m_res" aria-live="polite"><h2 style="margin-top:6px">3. Resultado</h2>
+<div class="big"><span id="m_bigt">-</span><strong id="m_bigv">-</strong></div><table><tbody id="m_tabla"></tbody></table>
+<details><summary>¿Cómo se calculó?</summary><p id="m_formula" style="margin-top:8px"></p></details></div>
+</div></div>
+</div></main>
+<footer><div class="wrap">© <span id="y"></span> CONSTRUCTION J.A.V.J. · Build with Knowledge.<br><small>Resultados de apoyo calculados con las medidas ingresadas. Confírmalos con tu plano o con un profesional antes de comprar o fundir.</small></div></footer>
+
+<script>
+/* ===== DATOS DE REFERENCIA (se cambian aquí, en un solo lugar) =====
+   Sacos de cemento de 50 kg por m³ de concreto. Fuente de referencia: Holcim Colombia
+   (21 MPa: 7 a 8 sacos; 28 MPa: 8 a 9). PENDIENTE: contrastar con fuentes oficiales.
+   Arena, grava y agua: se estiman con el bloque MEZCLA (más abajo); ajustar con los agregados reales. */
+const MEZCLA={
+ ac:{21:0.57,28:0.47},   /* relación agua/cemento por resistencia (tabla Asocreto citada en libro de la UFPS) */
+ agua:202.2,aire:0.02,   /* L/m³ para agregado de 19 mm y asentamiento 75-100 mm; aire 2 % (ejemplo UFPS, método ACI) */
+ volGrueso:0.64,pesoGrueso:1550, /* m³ de grava compactada por m³ de concreto (MF 2,6) y su peso unitario kg/m³ */
+ dCem:2840,dAgr:2650,    /* densidades supuestas: cemento UG (estudio colombiano) y agregados típicos, kg/m³ */
+ saco:50,bdArena:1500,bdGrava:1450 /* kg por saco; pesos sueltos supuestos para convertir kg a m³ */
+};
+const PLACA={bl:[80,22.8,7.7],paso:25.35,malla:[2.35,6.00]};
+/* Placa aligerada (sistema de perfiles, bloquelón y malla): bloquelón de 80 × 22,8 × 7,7 cm con rendimiento de 4,93 u/m² (ficha de Homecenter);
+   perfiles cada 25,35 cm de centro a centro, deducido de ese rendimiento; panel de malla estándar de 2,35 × 6,00 m (Paz del Río). Confirmar con el proveedor. */
+const TIPOS={
+ argos:['Argos','Cemento gris de uso general (tipo 1).'],holcim:['Holcim Fuerte ECOPlanet','Uso general NTC 121 (tipo 1).'],
+ cemex:['Cemex','Cemento de uso general (tipo 1).'],alion:['Alión','Cemento de uso general (tipo 1).'],topex:['Topex','Cemento gris de uso general (tipo 1).'],
+ art:['de alta resistencia temprana','Tipo 3: gana resistencia más rápido y permite desencofrar antes.'],
+ ms:['tipo 2','Moderada resistencia a sulfatos, para suelos o aguas con sulfatos.']
+};
+function mezcla(mpa){const M=MEZCLA,ac=M.ac[mpa],cem=M.agua/ac,gr=M.volGrueso*M.pesoGrueso;
+ const vAr=1-M.agua/1000-cem/M.dCem-M.aire-gr/M.dAgr,ar=vAr*M.dAgr;
+ return{ac,agua:M.agua,cem,gr,ar,sacos:cem/M.saco,m3ar:ar/M.bdArena,m3gr:gr/M.bdGrava}}
+
+const $=id=>document.getElementById(id);
+const BARRAS={'#2 (1/4")':0.249,'#3 (3/8")':0.560,'#4 (1/2")':0.994,'#5 (5/8")':1.552,'#6 (3/4")':2.235,'#7 (7/8")':3.042,'#8 (1")':3.973}; /* masa nominal kg/m */
+const selD=(id,t)=>`<div><label for="${id}">${t}</label><select id="${id}">${Object.keys(BARRAS).map(k=>`<option${k[1]=='4'?' selected':''}>${k}</option>`).join('')}</select></div>`;
+const selE=(id,t)=>`<div><label for="${id}">${t}</label><select id="${id}">${['#2 (1/4")','#3 (3/8")','#4 (1/2")'].map(k=>`<option${k[1]=='2'?' selected':''}>${k}</option>`).join('')}</select></div>`;
+const AREA={'#2':0.32,'#3':0.71,'#4':1.27,'#5':1.99,'#6':2.84,'#7':3.87,'#8':5.10},GANCHO={'#2':7,'#3':10,'#4':13},REC=4; /* cm²; cm de gancho por chipa (tabla de un plano colombiano); recubrimiento en cm */
+const BCOM=6; /* largo comercial de la varilla, en m */
+let avAc='';
+const LAP={'#3':[54,70],'#4':[72,94],'#5':[90,117],'#6':[108,141]}; /* cm: traslape Clase B y de barra superior; tabla entregada por el propietario (sin datos para #2, #7 y #8) */
+const selTr=()=>'<div><label for="tr">Traslape (si una barra pasa de 6 m)</label><select id="tr"><option value="0">Clase B (referencia)</option><option value="1">Barra superior (referencia)</option></select><div class="help">Largo extra que se suma cuando hay que empalmar varillas.</div></div>';
+const plan=(n,L,lp)=>{if(L<=BCOM){const b=Math.ceil(n/Math.floor(BCOM/L+1e-9));return{bars:b,sob:b*BCOM-n*L,s:0}}
+ const sp=lp?Math.ceil((L-BCOM)/(BCOM-lp)):Math.ceil(L/BCOM)-1,lt=L+sp*lp,b=Math.ceil(n*lt/BCOM);return{bars:b,sob:b*BCOM-n*lt,s:sp}};
+const numA=(id,t,u,h,ph,v='')=>`<div><label for="${id}">${t} <span class="unit">(${u})</span></label><input id="${id}" type="number" min="0" step="any" inputmode="decimal" placeholder="Ej. ${ph}" value="${v}"><div class="help">${h}</div></div>`;
+function camposAcero(e){
+ if(e.ac==='b')return selD('db','Diámetro de las barras principales')+selE('de','Diámetro de los estribos (chipas)')+numA('se','Separación entre estribos','cm','Distancia entre una chipa y la siguiente, según el plano o el maestro.',15)+numA('nb','Cantidad de barras principales','und','Vienen 4 por defecto. Cámbialo si tu plano indica otra cantidad.',4,4)+(e.ty==='col'?numA('pata','Pata de la barra en la base','cm','Medida habitual de obra, no fijada por la norma: la decide el maestro o el plano.',40,40)+numA('espera','Espera o traslape arriba','cm','Barra que sobresale para el siguiente nivel. Vacío = traslape de tu tabla según el diámetro.',90):(e.gn?numA('gan','Gancho a 90° en cada extremo','cm','Medida habitual de obra, no fijada por la norma: la decide el maestro o el plano.',30,30)+numA('nbast','Bastones adicionales (opcional)','und','Cantidad total de bastones que indica tu plano. Vacío si no hay.',4)+numA('lbast','Longitud de cada bastón (opcional)','m','Largo de cada bastón según tu plano.',1.2):''))+selTr();
+ if(e.ac==='m')return selD('dm','Diámetro de las barras')+numA('s1','Separación de las barras paralelas al '+e.sn[0],'cm','Distancia de centro a centro entre una barra y la siguiente.',15,e.sd||'')+numA('s2','Separación de las barras paralelas al '+e.sn[1],'cm','Distancia de centro a centro entre una barra y la siguiente.',15,e.sd||'')+'<div><label for="cp">Capas de acero</label><select id="cp"><option>1</option><option>2</option></select><div class="help">1 si solo hay una parrilla; 2 si hay arriba y abajo.</div></div>'+(e.gm?numA('gan','Gancho de anclaje en cada extremo','cm','Medida habitual de obra, no fijada por la norma: la decide el maestro o el plano. Se suma a las barras a lo largo de la pendiente.',30,30):'')+selTr();
+ return '<p class="help">El acero de este elemento se agregará en la siguiente entrega.</p>'}
+function calcAcero(e,x,c){
+ avAc='';const R=t=>[`<tr><td>Acero de refuerzo</td><td class="pend">${t}</td></tr>`,''];
+ if(e.noac)return['',''];
+ if(!e.ac)return R('Próximamente para este elemento');
+ const g=id=>parseFloat($(id).value),ids=e.ac==='b'?['se']:['s1','s2'],v=ids.map(g);
+ if(v.every(a=>!isFinite(a)))return R('Agrega los datos de tu plano para calcularlo');
+ if(v.some(a=>!isFinite(a)||a<=0))return[null,'Para calcular el acero completa todas las casillas del acero con valores mayores que cero, o déjalas todas vacías.'];
+ let f='',tot=0;const addB=(t,n,L,k,nt='')=>{const lp=((LAP[$(k).value.slice(0,2)]||[0,0])[$('tr').value==='1'?1:0])/100,q=plan(n,L,lp);
+  const ex=L>BCOM?(lp?` · incluye ${q.s} traslapo${q.s==1?'':'s'} de ${fmt(lp*100,0)} cm por pieza`:' · sin traslapos (no hay dato para este diámetro)'):'';
+  f+=`<tr><td>${t} (${n} piezas de ${fmt(L,2)} m)</td><td><b>${q.bars} ${q.bars==1?'varilla':'varillas'}</b> de ${BCOM} m<br><small>${$(k).value}${nt?' · '+nt:''}${ex} · sobran ≈ ${fmt(q.sob,1)} m</small></td></tr>`};
+ const addC=(t,m,k,nt)=>{const p=m*BARRAS[$(k).value];tot+=p;f+=`<tr><td>${t}</td><td>${fmt(p,1)} kg<br><small>${$(k).value} · ${nt}</small></td></tr>`};
+ if(e.ac==='b'){const se=v[0],q=e.sc(x),circ=q.length==1,Ag=circ?Math.PI*q[0]*q[0]/4:q[0]*q[1],L=x[e.lr],kb=$('db').value.slice(0,2),ke=$('de').value.slice(0,2);
+  const bx=q[0]-2*REC,by=circ?0:q[1]-2*REC;if(bx<=0||by<0||(!circ&&by<=0))return[null,'La sección es muy pequeña para el recubrimiento de '+REC+' cm. Revisa las medidas.'];
+  const nbv=Math.round(parseFloat($('nb').value)),nb=nbv>0?nbv:4;if(e.ty==='col'){const pc=nb*AREA[kb]/Ag*100;if(pc<1)avAc=`Con ${nb} barras ${kb} el acero es el ${fmt(pc,2)} % de la sección. El criterio general de la NSR-10 para columnas es de al menos 1 %: confirma lo que indica tu plano.`}
+  const cut=circ?Math.PI*bx+2*GANCHO[ke]:2*(bx+by)+2*GANCHO[ke],n=Math.ceil(L*100/se)+1;
+  const pv=parseFloat($('pata')&&$('pata').value),ev=parseFloat($('espera')&&$('espera').value),gv=parseFloat($('gan')&&$('gan').value),lap0=(LAP[kb]||[0])[0]/100;
+  const Lb=e.ty==='col'?L+(isFinite(pv)?pv:0)/100+(isFinite(ev)?ev/100:lap0):L+(e.gn?2*(isFinite(gv)?gv:0)/100:0);
+  addB('Barras principales',nb*c,Lb,'db',`${nb} por elemento${e.ty==='col'?', con pata en la base y espera arriba':(e.gn?', con ganchos en los extremos':'')}`);
+  const nbs=parseFloat($('nbast')&&$('nbast').value),lbs=parseFloat($('lbast')&&$('lbast').value);if(e.gn&&(nbs>0)!==(lbs>0))return[null,'Para incluir los bastones escribe su cantidad y su longitud, o deja las dos casillas vacías.'];
+  if(e.gn&&nbs>0)addB('Bastones (según tu plano)',Math.round(nbs)*c,lbs,'db','datos de tu plano');
+  addC(`Chipas o estribos (${n*c} unidades)`,n*cut/100*c,'de',`cada chipa: ${circ?'aro de '+fmt(bx,0)+' cm de diámetro':fmt(bx,0)+' × '+fmt(by,0)+' cm'}, varilla a cortar ≈ ${fmt(cut,0)} cm (incluye 2 ganchos de ${GANCHO[ke]} cm)`)}
+ else{const[s1,s2]=v,[d1,d2]=e.md(x),cp=parseInt($('cp').value)||1,n1=Math.ceil(d2*100/s1)+1,n2=Math.ceil(d1*100/s2)+1;
+  addB('Barras paralelas al '+e.sn[0],n1*cp*c,d1+(e.gm?2*(parseFloat($('gan').value)||0)/100:0),'dm',e.gm?'con ganchos de anclaje en los extremos':'');addB('Barras paralelas al '+e.sn[1],n2*cp*c,d2,'dm')}
+ return[`<tr><th colspan="2">Acero de refuerzo (datos de tu plano)</th></tr>${f}`,'']}
+const fmt=(n,d=2)=>n.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ico={
+ zapata:'<svg viewBox="0 0 48 48"><rect x="5" y="30" width="38" height="11"/><rect x="18" y="8" width="12" height="22"/></svg>',
+ cimiento:'<svg viewBox="0 0 48 48"><rect x="4" y="32" width="40" height="9"/><rect x="4" y="10" width="40" height="22"/><path d="M4 21h40M16 10v11M30 21v11"/></svg>',
+ colcuad:'<svg viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="36"/><path d="M12 15h24"/></svg>',
+ colrect:'<svg viewBox="0 0 48 48"><rect x="16" y="5" width="16" height="38"/><path d="M16 14h16"/></svg>',
+ colcirc:'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="9" rx="9" ry="4"/><path d="M15 9v30M33 9v30"/><path d="M15 39a9 4 0 0 0 18 0"/></svg>',
+ viga:'<svg viewBox="0 0 48 48"><rect x="3" y="17" width="42" height="12"/><rect x="3" y="29" width="6" height="14"/><rect x="39" y="29" width="6" height="14"/></svg>',
+ placa:'<svg viewBox="0 0 48 48"><path d="M4 28l14-12h26l-14 12z"/><path d="M4 28v8h26v-8M30 28v8l14-12v-8"/></svg>',
+ aligerada:'<svg viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="26"/><rect x="9" y="20" width="12" height="12"/><rect x="27" y="20" width="12" height="12"/></svg>',
+ escalera:'<svg viewBox="0 0 48 48"><path d="M5 42V34h9v-8h9v-8h9v-8h11v32z"/></svg>',
+ muro:'<svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32"/><path d="M5 18h38M5 29h38M20 8v10M32 18v11M14 29v11"/></svg>'
+};
+/* campo: [id, nombre, unidad, explicación, ejemplo] */
+const E={
+zapata:{ac:'m',sn:['lado mayor','lado menor'],md:x=>[x.a/100,x.b/100],n:'Zapata aislada',s:'Base que apoya una columna',d:'Bloque de concreto bajo una columna, que reparte su peso al suelo.',
+ f:[['a','Lado mayor de la base','cm','El lado más largo de la base, visto desde arriba.',150],
+    ['b','Lado menor de la base','cm','El lado más corto de la base, visto desde arriba.',150],
+    ['h','Espesor de la zapata','cm','Altura del bloque, de abajo hacia arriba (sin contar la columna).',40],
+    ['p','Lado del pedestal (opcional)','cm','Si la columna no nace directo de la zapata, lado del dado o pedestal que sube de ella. Déjalo vacío si no hay.',40,'o'],
+    ['hp','Altura del pedestal (opcional)','cm','Alto del pedestal sobre la zapata. Déjalo vacío si no hay.',50,'o']],
+ er:x=>(x.p>0)!==(x.hp>0)?'Para incluir el pedestal escribe su lado y su altura, o deja las dos casillas vacías.':'',
+ v:x=>x.a*x.b*x.h/1e6+(x.p>0?Math.pow(x.p/100,2)*(x.hp/100):0), fm:x=>2*(x.a+x.b)*x.h/1e4+(x.p>0?4*(x.p/100)*(x.hp/100):0),
+ fx:'Volumen = lado mayor × lado menor × espesor (más el pedestal: lado × lado × altura, si lo hay). Formaleta = perímetro de la base × espesor (más las 4 caras del pedestal).',
+ ck:x=>{const w=[];if(x.h>Math.min(x.a,x.b))w.push(`El espesor (${x.h} cm) es mayor que el lado menor de la base (${x.b} cm). Revisa que no hayas intercambiado datos.`);
+  if(Math.min(x.a,x.b)<40)w.push(`La base de ${x.a} × ${x.b} cm es muy pequeña para una zapata.`);
+  if(x.h<25)w.push(`Un espesor de ${x.h} cm es poco para una zapata: en zonas sísmicas suele usarse de 25 a 30 cm como mínimo.`);return w}},
+cimiento:{ac:'b',sc:x=>[x.b,x.h],ty:'vg',lr:'L',n:'Cimiento corrido',s:'Base continua bajo un muro',d:'Franja larga de concreto que soporta un muro a todo lo largo.',
+ f:[['L','Longitud total del cimiento','m','Largo de toda la franja, sumando todos los tramos.',10],
+    ['b','Ancho del cimiento','cm','Medida de lado a lado, vista desde arriba.',40],
+    ['h','Alto del cimiento','cm','Altura de la franja, de abajo hacia arriba.',30]],
+ v:x=>x.L*(x.b/100)*(x.h/100), fm:x=>2*x.L*(x.h/100),
+ fx:'Volumen = longitud × ancho × alto. Formaleta = 2 caras laterales (longitud × alto).',
+ ck:x=>{const w=[];if(x.b<20)w.push(`Un ancho de ${x.b} cm es muy angosto para un cimiento.`);
+  if(x.h>x.b*3)w.push(`El alto (${x.h} cm) es más de 3 veces el ancho (${x.b} cm). Revisa los datos.`);
+  if(x.L>100)w.push(`Una longitud de ${x.L} m es muy grande. ¿Está en metros?`);return w}},
+colcuad:{ac:'b',sc:x=>[x.a,x.a],ty:'col',lr:'H',n:'Columna cuadrada',s:'La más común: lados iguales',d:'Columna de sección cuadrada: solo necesitas el lado y la altura.',
+ f:[['a','Lado de la columna','cm','Medida de un lado de la sección cuadrada, vista desde arriba.',30],
+    ['H','Altura de la columna','m','De la parte inferior a la superior, en metros.',2.5]],
+ v:x=>Math.pow(x.a/100,2)*x.H, fm:x=>4*(x.a/100)*x.H,
+ fx:'Volumen = lado × lado × altura. Formaleta = perímetro (4 × lado) × altura.',
+ ck:x=>{const w=[];if(x.a<20)w.push(`Un lado de ${x.a} cm es muy delgado para una columna.`);
+  if(x.H*100/x.a>25)w.push(`La altura (${x.H} m) es más de 25 veces el lado (${x.a} cm): la columna sería demasiado esbelta. Revisa los datos.`);
+  if(x.H>8)w.push(`Una altura de ${x.H} m es poco usual. ¿Está en metros?`);return w}},
+colrect:{ac:'b',sc:x=>[x.a,x.b],ty:'col',lr:'H',n:'Columna rectangular',s:'Cuando los lados son distintos',d:'Elemento vertical que baja las cargas a la cimentación.',
+ f:[['a','Ancho de la columna','cm','Una de las dos medidas de la sección, vista desde arriba.',30],
+    ['b','Largo de la columna','cm','La otra medida de la sección. Si es cuadrada, escribe el mismo valor.',30],
+    ['H','Altura de la columna','m','De la parte inferior a la superior, en metros.',2.5]],
+ v:x=>(x.a/100)*(x.b/100)*x.H, fm:x=>2*(x.a+x.b)/100*x.H,
+ fx:'Volumen = ancho × largo × altura. Formaleta = perímetro de la sección × altura.',
+ ck:x=>{const w=[],m=Math.min(x.a,x.b);
+  if(m<20)w.push(`Un lado de ${m} cm es muy delgado para una columna. La norma fija medidas mínimas que verificaremos.`);
+  if(x.H*100/m>25)w.push(`La altura (${x.H} m) es más de 25 veces el lado menor (${m} cm): la columna sería demasiado esbelta. Revisa los datos.`);
+  if(Math.max(x.a,x.b)/m>4)w.push(`La sección de ${x.a} × ${x.b} cm es muy alargada, más parecida a un muro que a una columna.`);
+  if(x.H>8)w.push(`Una altura de ${x.H} m es poco usual. ¿Está en metros?`);return w}},
+colcirc:{ac:'b',sc:x=>[x.d],ty:'col',lr:'H',n:'Columna circular',s:'Sección redonda',d:'Columna de sección redonda.',
+ f:[['d','Diámetro de la columna','cm','Medida de lado a lado pasando por el centro.',30],
+    ['H','Altura de la columna','m','De la parte inferior a la superior, en metros.',2.5]],
+ v:x=>Math.PI*Math.pow(x.d/200,2)*x.H, fm:x=>Math.PI*(x.d/100)*x.H,
+ fx:'Volumen = π × (diámetro ÷ 2)² × altura. Formaleta = π × diámetro × altura.',
+ ck:x=>{const w=[];if(x.d<25)w.push(`Un diámetro de ${x.d} cm es muy delgado para una columna.`);
+  if(x.H*100/x.d>25)w.push(`La altura (${x.H} m) es más de 25 veces el diámetro (${x.d} cm): demasiado esbelta. Revisa los datos.`);
+  if(x.H>8)w.push(`Una altura de ${x.H} m es poco usual. ¿Está en metros?`);return w}},
+viga:{ac:'b',gn:1,sc:x=>[x.b,x.h],ty:'vg',lr:'L',n:'Viga',s:'Elemento horizontal',d:'Elemento horizontal que carga placas y muros y los apoya en las columnas.',
+ f:[['b','Ancho de la viga','cm','Medida de lado a lado, mirando la viga de frente por su extremo.',25],
+    ['h','Alto total de la viga','cm','Medida de arriba hacia abajo en el extremo, incluida la parte de la placa si la funde junto.',40],
+    ['L','Longitud de la viga','m','Largo de la viga entre sus extremos, en metros.',4]],
+ v:x=>(x.b/100)*(x.h/100)*x.L, fm:x=>(x.b+2*x.h)/100*x.L,
+ fx:'Volumen = ancho × alto × longitud. Formaleta = fondo + 2 caras laterales = (ancho + 2 × alto) × longitud.',
+ ck:x=>{const w=[];if(x.b>x.h)w.push(`El ancho (${x.b} cm) es mayor que el alto (${x.h} cm). Normalmente la viga es más alta que ancha: ¿están invertidos?`);
+  if(x.b<15)w.push(`Un ancho de ${x.b} cm es muy angosto para una viga.`);
+  if(x.L*100/x.h>25)w.push(`La longitud (${x.L} m) es más de 25 veces el alto (${x.h} cm): la viga sería demasiado delgada para ese tramo. Revisa los datos.`);
+  if(x.L>12)w.push(`Una longitud de ${x.L} m es muy grande para una viga. ¿Está en metros?`);return w}},
+placa:{ac:'m',sn:['largo','ancho'],md:x=>[x.L,x.A],n:'Placa maciza',s:'Losa llena de concreto',d:'Losa de entrepiso o cubierta, toda de concreto del mismo espesor.',
+ f:[['L','Largo de la placa','m','Lado más largo, en metros.',5],
+    ['A','Ancho de la placa','m','Lado más corto, en metros.',4],
+    ['e','Espesor de la placa','cm','Grosor de la losa, de abajo hacia arriba.',12]],
+ v:x=>x.L*x.A*(x.e/100), fm:x=>x.L*x.A+2*(x.L+x.A)*(x.e/100),
+ fx:'Volumen = largo × ancho × espesor. Formaleta = superficie inferior + bordes.',
+ ck:x=>{const w=[];if(x.e<8)w.push(`Un espesor de ${x.e} cm es muy delgado para una placa.`);
+  if(x.e>40)w.push(`Un espesor de ${x.e} cm es muy grueso para una placa maciza. ¿Está en centímetros?`);
+  if(x.e/100>Math.min(x.L,x.A)/5)w.push(`El espesor (${x.e} cm) es muy grande frente al tamaño de la placa. Revisa los datos.`);
+  if(Math.max(x.L,x.A)>15)w.push(`Una medida de ${Math.max(x.L,x.A)} m es muy grande para una sola placa. ¿Está en metros?`);return w}},
+aligerada:{n:'Placa aligerada',s:'Perfiles, bloquelón y malla',d:'Placa con perfiles comerciales de 6 m, bloquelones y una loseta de concreto con malla electrosoldada.',
+ f:[['L','Largo del paño','m','Lado más largo de la placa, en metros.',5],
+    ['A','Ancho del paño','m','Lado más corto de la placa, en metros. Los perfiles lo cruzan de lado a lado.',4],
+    ['t','Espesor de la loseta de concreto','cm','Capa de concreto sobre los bloquelones, según el plano.',6]],
+ noac:1,
+ dr:(x,c)=>{const a=Math.min(x.L,x.A),b=Math.max(x.L,x.A),op=[{sp:a,ac:b}];if(b<=BCOM)op.push({sp:b,ac:a});
+  const r=op.map(o=>{const nf=Math.floor(o.ac*100/PLACA.paso);return{sp:o.sp,np:(nf+1)*c,q:plan((nf+1)*c,o.sp,0),nb:nf*Math.ceil(o.sp*100/PLACA.bl[0])*c}});
+  r.sort((u,w)=>u.q.bars-w.q.bars||u.sp-w.sp);return r[0]},
+ v:x=>x.L*x.A*(x.t/100), fm:x=>x.L*x.A,
+ ex:(x,c)=>{const d=E.aligerada.dr(x,c);return[
+  ['Perfiles comerciales',`<b>${d.q.bars} perfiles de ${BCOM} m</b><br><small>${d.np} tramos de ${fmt(d.sp,2)} m, de lado a lado, cada ${fmt(PLACA.paso,1)} cm; sobran ≈ ${fmt(d.q.sob,1)} m. Se eligió el sentido que pide menos perfiles: si tu plano los pone al otro lado, avísalo en la obra.</small>`],
+  ['Bloquelones',`<b>${d.nb} unidades</b><br><small>de ${fmt(PLACA.bl[0],0)} × ${fmt(PLACA.bl[1],1)} × ${fmt(PLACA.bl[2],1)} cm</small>`],
+  ['Malla electrosoldada',`<b>${Math.ceil(x.L*x.A*c/(PLACA.malla[0]*PLACA.malla[1]))} paneles</b><br><small>de ${fmt(PLACA.malla[0],2)} × ${fmt(PLACA.malla[1],2)} m, sin traslapes</small>`]]},
+ er:x=>x.t<=0?'El espesor de la loseta debe ser mayor que cero.':'',
+ fx:'Concreto = largo × ancho × espesor de la loseta. Los perfiles cruzan el paño de lado a lado, uno cada 25,35 cm, en el sentido que pide menos perfiles de 6 m. Los bloquelones se cuentan por filas entre perfiles. La malla se cuenta por paneles de 2,35 × 6,00 m.',
+ ck:x=>{const w=[];if(x.t<5)w.push(`Una loseta de ${x.t} cm es muy delgada.`);if(x.t>12)w.push(`Una loseta de ${x.t} cm es muy gruesa para esta placa. ¿Está en centímetros?`);
+  if(Math.min(x.L,x.A)>6)w.push(`El lado corto mide ${fmt(Math.min(x.L,x.A),2)} m: los perfiles de 6 m no alcanzan de lado a lado. Revisa los datos.`);return w}},
+escalera:{ac:'m',gm:1,sn:['largo inclinado','ancho'],md:x=>[E.escalera.li(x),x.w/100],sd:15,n:'Escalera',s:'Tramo con pasos',d:'Tramo inclinado de concreto con sus pasos. Los descansos se calculan aparte, como placa maciza.',
+ f:[['w','Ancho de la escalera','cm','De lado a lado del tramo.',100],
+    ['n','Número de pasos','und','Cantidad de escalones del tramo.',10],
+    ['hu','Huella de cada paso','cm','Parte horizontal donde se apoya el pie.',28],
+    ['ct','Contrahuella de cada paso','cm','Altura de cada escalón.',17],
+    ['g','Espesor de la losa inclinada','cm','Grosor de la losa bajo los pasos, medido perpendicular a la inclinación.',12]],
+ li:x=>Math.hypot(x.n*x.hu,x.n*x.ct)/100,
+ v:x=>(x.w/100)*((x.g/100)*E.escalera.li(x)+x.n*x.hu*x.ct/2/1e4),
+ fm:x=>(x.w/100)*E.escalera.li(x)+2*((x.g/100)*E.escalera.li(x)+x.n*x.hu*x.ct/2/1e4),
+ ex:(x,c)=>[['Longitud inclinada de cada tramo',fmt(E.escalera.li(x),2)+' m']],
+ er:x=>Number.isInteger(x.n)?'':'El número de pasos debe ser un número entero.',
+ fx:'Volumen = ancho × (losa inclinada + pasos). Losa = espesor × longitud inclinada; cada paso es un triángulo de huella × contrahuella ÷ 2. Formaleta = fondo inclinado + 2 caras laterales.',
+ ck:x=>{const w=[];if(x.ct<15||x.ct>20)w.push(`Una contrahuella de ${x.ct} cm se sale de lo usual (entre 15 y 20 cm).`);
+  if(x.hu<25||x.hu>33)w.push(`Una huella de ${x.hu} cm se sale de lo usual (entre 25 y 33 cm).`);
+  const b=2*x.ct+x.hu;if(b<60||b>64)w.push(`Con esta huella y contrahuella, la escalera puede resultar incómoda (se busca que 2 × contrahuella + huella dé entre 60 y 64 cm; aquí da ${fmt(b,0)} cm).`);
+  if(x.n>20)w.push(`Más de 20 pasos seguidos es mucho: normalmente se intercala un descanso.`);
+  if(x.w<80)w.push(`Un ancho de ${x.w} cm es angosto para una escalera.`);return w}},
+muro:{ac:'m',sn:['longitud','altura'],md:x=>[x.L,x.H],n:'Muro de concreto',s:'Pared de concreto',d:'Pared fundida en concreto (no de ladrillo o bloque).',
+ f:[['L','Longitud del muro','m','Largo del muro, en metros.',4],
+    ['H','Altura del muro','m','De la base a la parte superior, en metros.',2.5],
+    ['e','Espesor del muro','cm','Grosor de la pared, de una cara a la otra.',15]],
+ v:x=>x.L*x.H*(x.e/100), fm:x=>2*x.L*x.H,
+ fx:'Volumen = longitud × altura × espesor. Formaleta = 2 caras (longitud × altura).',
+ ck:x=>{const w=[];if(x.e<10)w.push(`Un espesor de ${x.e} cm es muy delgado para un muro de concreto.`);
+  if(x.H*100/x.e>30)w.push(`La altura (${x.H} m) es más de 30 veces el espesor (${x.e} cm): el muro sería muy esbelto. Revisa los datos.`);
+  if(x.e>60)w.push(`Un espesor de ${x.e} cm es muy grueso. ¿Está en centímetros?`);return w}}
+};
+const T=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const prism=(fw,fh,dd,L1,L2,L3)=>{const x=40,y=150-fh-20,dx=dd,dy=dd*.55;
+ return `<svg class="dibsvg" viewBox="0 0 270 170"><path d="M${x} ${y}h${fw}v${fh}h-${fw}z"/><path d="M${x} ${y}l${dx} -${dy}h${fw}l-${dx} ${dy}z"/><path d="M${x+fw} ${y}l${dx} -${dy}v${fh}l-${dx} ${dy}z"/>${T(x+fw/2,y+fh+17,L1)}${T(x-10,y+fh/2+5,L2,'end')}${T(x+fw+dx+10,y+fh/2-dy/2+5,L3,'start')}</svg>`};
+const sv=b=>`<svg class="dibsvg" viewBox="0 0 270 170">${b}</svg>`;
+const DIB={
+ zapata:[prism(120,40,60,'A','C','B'),'A y B son los lados de la base vista desde arriba; C es el espesor. D y E (opcionales) son el lado y la altura del pedestal.'],
+ cimiento:[prism(150,40,40,'A','C','B'),'A es el largo total de la franja; B su ancho; C su alto.'],
+ colcuad:[prism(40,110,30,'A','B','A'),'A es el lado de la sección cuadrada (los dos lados miden lo mismo); B es la altura.'],
+ colrect:[prism(40,110,30,'A','C','B'),'A y B son las dos medidas de la sección vista desde arriba; C es la altura.'],
+ colcirc:[sv('<ellipse cx="110" cy="40" rx="38" ry="13"/><path d="M72 40v100a38 13 0 0 0 76 0V40"/><path d="M72 40h76" fill="none"/>'+T(110,36,'A')+T(62,95,'B','end')),'A es el diámetro (de lado a lado); B es la altura.'],
+ viga:[prism(150,40,35,'C','B','A'),'A es el ancho de la viga; B su alto; C su longitud.'],
+ placa:[prism(130,20,70,'A','C','B'),'A y B son el largo y el ancho de la placa; C es su espesor.'],
+ muro:[prism(130,90,25,'A','B','C'),'A es la longitud del muro; B su altura; C su espesor.'],
+ aligerada:[sv('<rect x="30" y="35" width="210" height="16"/><rect class="bl" x="36" y="51" width="64" height="36"/><rect class="bl" x="106" y="51" width="64" height="36"/><rect class="bl" x="176" y="51" width="58" height="36"/>'+T(252,47,'C','start')+'<path d="M100 51v36M170 51v36" fill="none"/>'),'Corte de la placa. C es el espesor de la loseta de concreto. Los perfiles cruzan el lado corto del paño y los bloquelones van entre ellos. A y B son el largo y el ancho del paño.'],
+ escalera:[sv('<path d="M30 130V105H70V80H110V55H150L150 75L50 130Z"/>'+T(90,74,'C')+T(60,96,'D','end')+T(112,112,'E')+T(95,152,'B: pasos')),'Vista lateral. B: cantidad de pasos; C: huella (parte plana); D: contrahuella (alto del escalón); E: espesor de la losa inclinada. A es el ancho, de lado a lado.']
+};
+let cur='zapata';
+
+function dibujarTipos(){
+ $('types').innerHTML=Object.keys(E).map(k=>`<button class="type" data-k="${k}" aria-pressed="${k===cur}">${ico[k]}<span><b>${E[k].n}</b><small>${E[k].s}</small></span></button>`).join('');
+ document.querySelectorAll('.type').forEach(b=>b.onclick=()=>{cur=b.dataset.k;dibujarTipos();dibujarCampos()});
+}
+function dibujarCampos(){
+ const e=E[cur];$('tit').textContent='2. Medidas de: '+e.n;$('desc').textContent=e.d;
+ $('campos').innerHTML=e.f.map(f=>`<div><label for="f_${f[0]}"><span class="tag">${String.fromCharCode(65+e.f.indexOf(f))}</span>${f[1]} <span class="unit">(${f[2]})</span></label><input id="f_${f[0]}" type="number" min="0" step="any" inputmode="decimal" placeholder="Ej. ${f[4]}"><div class="help">${f[3]}</div></div>`).join('');
+ $('avisos').innerHTML='';$('res').classList.remove('on');
+ $('cacero').innerHTML=camposAcero(e);$('bloqueAcero').style.display=e.noac?'none':'';
+ $('dib').innerHTML=DIB[cur]?DIB[cur][0]+'<p>'+DIB[cur][1]+'</p>':'';
+}
+function msg(c,t){return `<div class="msg ${c}">${t}</div>`}
+function calcular(){
+ const e=E[cur],x={},av=$('avisos');av.innerHTML='';$('res').classList.remove('on');
+ for(const f of e.f){if(f[5]==='o'&&$('f_'+f[0]).value===''){x[f[0]]=0;continue}const n=parseFloat($('f_'+f[0]).value);
+  if(!isFinite(n)||n<=0){av.innerHTML=msg('err',`Escribe un valor mayor que cero en «${f[1]}» (${f[2]}).`);return}x[f[0]]=n}
+ const er=e.er&&e.er(x);if(er){av.innerHTML=msg('err',er);return}
+ const c=Number($('cant').value),d=Number($('desp').value),m=mezcla($('mpa').value),tp=TIPOS[$('cem').value];
+ if(!Number.isInteger(c)||c<1){av.innerHTML=msg('err','La cantidad de elementos debe ser un número entero de 1 en adelante.');return}
+ if(!isFinite(d)||d<0||d>30){av.innerHTML=msg('err','El desperdicio debe estar entre 0 % y 30 %.');return}
+ const vu=e.v(x),vb=vu*c,vt=vb*(1+d/100),fm=e.fm(x)*c;
+ $('vtot').textContent=fmt(vt,2)+' m³';
+ const ex=(e.ex?e.ex(x,c):[]).map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td></tr>`).join('');
+ const ac=calcAcero(e,x,c);if(ac[0]===null){av.innerHTML=msg('err',ac[1]);return}
+ $('tabla').innerHTML=`<tr><th>Concepto</th><th>Resultado</th></tr>
+ <tr><td>Elemento</td><td>${e.n} × ${c}</td></tr>
+ <tr><td>Concreto de un elemento</td><td>${fmt(vu,3)} m³</td></tr>
+ <tr><td>Concreto de todos los elementos</td><td>${fmt(vb,3)} m³</td></tr>
+ <tr><td>Desperdicio (${fmt(d,1)} %)</td><td>${fmt(vt-vb,3)} m³</td></tr>
+ <tr><td>Formaleta (superficie a cubrir)</td><td>${fmt(fm,2)} m²</td></tr>
+ ${ex}<tr><th colspan="2">Materiales para ${$('mpa').value} MPa (relación agua/cemento ${fmt(m.ac,2)})</th></tr>
+ <tr><td>Cemento ${tp[0]}</td><td>${fmt(vt*m.sacos,1)} sacos de 50 kg (≈ ${Math.ceil(vt*m.sacos)} enteros)<br><small>${fmt(vt*m.cem,0)} kg · ${tp[1]}</small></td></tr>
+ <tr><td>Arena</td><td>${fmt(vt*m.ar,0)} kg ≈ ${fmt(vt*m.m3ar,2)} m³</td></tr>
+ <tr><td>Grava (triturado)</td><td>${fmt(vt*m.gr,0)} kg ≈ ${fmt(vt*m.m3gr,2)} m³</td></tr>
+ <tr><td>Agua</td><td>${fmt(vt*m.agua,0)} litros</td></tr>
+ ${ac[0]}`;
+ $('formula').textContent=e.fx+' El desperdicio se suma al volumen total. Cemento, arena, grava y agua salen de una dosificación por m³ (método ACI de volúmenes absolutos: agua 202 L/m³ para agregado de 19 mm y asentamiento de 75 a 100 mm, 2 % de aire, relación agua/cemento 0,57 para 21 MPa y 0,47 para 28 MPa, y densidades típicas supuestas) multiplicada por el concreto total. Los kg a m³ usan pesos sueltos supuestos.';
+ av.innerHTML=e.ck(x).map(t=>msg('warn','<b>Revisa este dato:</b> '+t)).join('')+(avAc?msg('warn','<b>Revisa este dato:</b> '+avAc):'');
+ $('res').classList.add('on');
+}
+$('calc').onclick=calcular;
+$('limpiar').onclick=()=>{dibujarCampos();$('cant').value=1;$('desp').value=5};
+$('y').textContent=new Date().getFullYear();
+dibujarTipos();dibujarCampos();
+
+/* ===== MUROS DE BLOQUE Y LADRILLO =====
+   Mortero por m³: [kg de cemento, m³ de arena], de una cartilla colombiana de dosificaciones (saco de 50 kg).
+   Junta: 10 mm ± 3 mm, como se especifica en mampostería en Colombia (confirmar con NSR-10 Título D).
+   Piezas: bloque de concreto 40 × 12 × 20 cm; ladrillo farol #4 de 30 × 10 × 20 cm. Confirmar con el proveedor. */
+(function(){
+ const MORT={'1:3':[454,1.09],'1:4':[364,1.16],'1:5':[302,1.18]},SACO=50,JMIN=0.7,JMAX=1.3;
+ const PZ={b10:['Bloque de concreto de 10 cm','40 × 10 × 20 cm',[40,10,20]],b12:['Bloque de concreto de 12 cm','40 × 12 × 20 cm',[40,12,20]],b15:['Bloque de concreto de 15 cm','40 × 15 × 20 cm',[40,15,20]],farol:['Ladrillo farol #4','30 × 10 × 20 cm',[30,10,20]],otro:['Ladrillo de arcilla u otra pieza','Escribe tus medidas',['','','']]};
+ const M=id=>document.getElementById('m_'+id);let cur='b12';
+ function tipos(){M('types').innerHTML=Object.keys(PZ).map(k=>`<button class="pz" data-k="${k}" aria-pressed="${k===cur}"><b>${PZ[k][0]}</b><small>${PZ[k][1]}</small></button>`).join('');
+  M('types').querySelectorAll('.pz').forEach(b=>b.onclick=()=>{cur=b.dataset.k;tipos();piezas()})}
+ function piezas(){const v=PZ[cur][2];['A','B','C'].forEach((id,i)=>M(id).value=v[i]);M('res').classList.remove('on');M('avisos').innerHTML='';const o=cur==='otro';M('pieza').style.display=o?'block':'none';M('resumen').textContent=o?'':`Pieza elegida: ${PZ[cur][0]}, ${PZ[cur][1]} (largo × ancho × alto).`}
+ M('dib').innerHTML=prism(120,55,45,'A','C','B')+'<p>Mide una pieza: <b>A</b> es el largo, <b>B</b> el ancho (el grosor del muro) y <b>C</b> el alto.</p>';
+ M('pa').onchange=()=>M('panete').style.display=M('pa').checked?'grid':'none';
+ function calcular(){
+  const av=M('avisos');av.innerHTML='';M('res').classList.remove('on');const v={};
+  for(const [id,t] of [['A','Largo de la pieza (cm)'],['B','Ancho de la pieza (cm)'],['C','Alto de la pieza (cm)'],['D','Longitud del muro (m)'],['E','Altura del muro (m)']]){
+   const n=parseFloat(M(id).value);if(!isFinite(n)||n<=0){av.innerHTML=msg('err',`Escribe un valor mayor que cero en «${t}».`);return}v[id]=n}
+  const V=M('V').value===''?0:parseFloat(M('V').value),J=parseFloat(M('J').value),H=parseFloat(M('H').value);
+  if(!isFinite(V)||V<0){av.innerHTML=msg('err','El área de puertas y ventanas debe ser cero o mayor.');return}
+  if(!isFinite(J)||J<JMIN||J>JMAX){av.innerHTML=msg('err',`La junta debe estar entre ${fmt(JMIN,1)} y ${fmt(JMAX,1)} cm (10 mm ± 3 mm), el rango que se especifica en mampostería. Ajusta el valor.`);return}
+  if(!isFinite(H)||H<0||H>30){av.innerHTML=msg('err','El desperdicio debe estar entre 0 % y 30 %.');return}
+  const bruta=v.D*v.E,area=bruta-V;
+  if(area<=0){av.innerHTML=msg('err','Las puertas y ventanas ocupan más área que el muro. Revisa los datos.');return}
+  const w=[];
+  if(V>bruta*0.5)w.push(`Las puertas y ventanas (${fmt(V,1)} m²) son más de la mitad del muro (${fmt(bruta,1)} m²).`);
+  if(v.D>60)w.push(`Una longitud de ${v.D} m es muy grande para un muro. ¿Está en metros?`);
+  if(v.E>6)w.push(`Una altura de ${v.E} m es muy grande para un muro de ${v.B} cm de ancho. ¿Está en metros?`);
+  if(v.B>v.A)w.push(`El ancho de la pieza (${v.B} cm) es mayor que su largo (${v.A} cm). ¿Intercambiaste datos?`);
+  if(v.E*100/v.B>25)w.push(`La altura del muro (${v.E} m) es más de 25 veces su ancho (${v.B} cm): sería muy esbelto. Revisa los datos.`);
+  const f=1+H/100,mod=(v.A+J)/100*((v.C+J)/100),base=area/mod;
+  const mm=v.A+J,hil=Math.ceil(v.E*100/(v.C+J)-1e-9),LL=v.D*100;let ent=0;const cortes=[];
+  for(let i=0;i<hil;i++){const off=i%2?mm/2:0;if(off)cortes.push((v.A-J)/2);const rest=LL-off,k=Math.max(0,Math.floor(rest/mm+1e-9));ent+=k;const r=rest-k*mm;if(r-J>0.5)cortes.push(r-J)}
+  const cajas=[];cortes.sort((a,b)=>b-a).forEach(c=>{const b=cajas.find(x=>x.r>=c-1e-9);if(b)b.r-=c;else cajas.push({r:v.A-c})});
+  const entAj=ent*(area/bruta),totalBase=entAj+cajas.length,n=Math.ceil(totalBase*f),retazos=cajas.map(x=>x.r).filter(r=>r>=1).sort((a,b)=>b-a);
+  const vol=Math.max(0,area*v.B/100-base*(v.A/100)*(v.B/100)*(v.C/100))*f,p=MORT[M('pp').value];
+  let cem=vol*p[0],are=vol*p[1];
+  let rows=`<tr><th>Concepto</th><th>Resultado</th></tr>
+ <tr><td>Área del muro (sin puertas ni ventanas)</td><td>${fmt(area,2)} m²</td></tr>
+ <tr><td>Piezas por m²</td><td>${fmt(base/area,1)} unidades</td></tr>
+ <tr><td>Piezas enteras</td><td>${Math.ceil(entAj).toLocaleString('es-CO')} unidades</td></tr>
+ <tr><td>Piezas que se cortan</td><td>${cajas.length} unidades<br><small>${cortes.length} cortes (medias piezas al arranque y remates de ${hil} hiladas trabadas). ${retazos.length?`Sobran ${retazos.length} retazos; el mayor mide ${fmt(retazos[0],0)} cm: úsalo en otro espacio.`:'No sobran retazos aprovechables.'}</small></td></tr>
+ <tr><th colspan="2">Mortero de pega ${M('pp').value}</th></tr>
+ <tr><td>Volumen de mortero (con desperdicio)</td><td>${fmt(vol,3)} m³</td></tr>
+ <tr><td>Cemento</td><td>${fmt(vol*p[0],0)} kg ≈ ${fmt(vol*p[0]/SACO,1)} sacos</td></tr>
+ <tr><td>Arena</td><td>${fmt(vol*p[1],2)} m³</td></tr>`;
+  if(M('pa').checked){const ca=parseFloat(M('pc').value),pe=parseFloat(M('pe').value);
+   if(!isFinite(pe)||pe<=0||pe>6){av.innerHTML=msg('err','El espesor del pañete debe estar entre 0 y 6 cm.');return}
+   const ap=area*ca,vp=ap*pe/100*f,q=MORT[M('pq').value];cem+=vp*q[0];are+=vp*q[1];
+   rows+=`<tr><th colspan="2">Pañete ${M('pq').value} (${ca} ${ca==1?'cara':'caras'}, ${fmt(pe,1)} cm)</th></tr>
+ <tr><td>Superficie a pañetar</td><td>${fmt(ap,2)} m²</td></tr>
+ <tr><td>Volumen de mortero (con desperdicio)</td><td>${fmt(vp,3)} m³</td></tr>
+ <tr><td>Cemento</td><td>${fmt(vp*q[0],0)} kg ≈ ${fmt(vp*q[0]/SACO,1)} sacos</td></tr>
+ <tr><td>Arena</td><td>${fmt(vp*q[1],2)} m³</td></tr>`}
+  rows+=`<tr><th colspan="2">Total para comprar</th></tr>
+ <tr><td><b>Cemento</b></td><td><b>${fmt(cem/SACO,1)} sacos de 50 kg</b> (≈ ${Math.ceil(cem/SACO)} enteros)</td></tr>
+ <tr><td><b>Arena</b></td><td><b>${fmt(are,2)} m³</b></td></tr>`;
+  M('tabla').innerHTML=rows;M('bigt').textContent=`${PZ[cur][0]}: piezas a comprar (con desperdicio de ${fmt(H,1)} %)`;M('bigv').textContent=n.toLocaleString('es-CO')+' unidades';
+  M('formula').textContent='Piezas: se cuentan hilada por hilada y trabadas (cada segunda hilada empieza con media pieza, para que no haya una junta vertical continua). Los cortes del arranque y del remate de cada hilada se sacan de piezas enteras, aprovechando los retazos que alcanzan; las puertas y ventanas se descuentan de las piezas enteras. Se suma el desperdicio. Mortero de pega = volumen del muro − volumen de las piezas, más el desperdicio. Pañete = superficie × espesor × caras, más el desperdicio. Cemento y arena salen de una tabla de cantidades por m³ de mortero según la proporción elegida; el agua depende de la humedad de la arena y no se calcula aquí. No incluye columnas de amarre, vigas ni refuerzo del muro.';
+  av.innerHTML=w.map(t=>msg('warn','<b>Revisa este dato:</b> '+t)).join('');M('res').classList.add('on')}
+ M('calc').onclick=calcular;
+ M('limpiar').onclick=()=>{['D','E','V'].forEach(i=>M(i).value='');M('J').value=1;M('H').value=5;piezas()};
+ tipos();piezas();window.__muros={calcular};
+ /* selector de modo */
+ document.querySelectorAll('.modo').forEach(b=>b.onclick=()=>{const m=b.dataset.m;
+  document.querySelectorAll('.modo').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('modoConcreto').style.display=m==='c'?'block':'none';$('modoMuros').style.display=m==='m'?'block':'none'});
+})();
+</script>
+</body>
+</html>
